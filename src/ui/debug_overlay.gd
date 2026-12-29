@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 		surface_name = SurfaceRegistry.get_surface_name(surface_id)
 
 	telemetry_label.text = (
-		"CRUCE DE SOMBRAS · Hito 1 (Vulkan Mobile)\n"
+		"CRUCE DE SOMBRAS · Hito 2 (Vulkan Mobile)\n"
 		+ "FPS: %d  |  Draw Calls: %d  |  Tris: %d  |  VRAM: %.1f MB\n"
 		+ "Foco: (%.1f, %.1f) m  |  Cota: %.2f m  |  Suelo: %s\n"
 		+ "Táctil: 1 dedo orbita · 2 dedos zoom/paneo"
