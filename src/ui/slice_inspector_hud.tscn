@@ -1,0 +1,142 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/ui/debug_overlay.gd" id="1_debug"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.075, 0.07, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.50, 0.32, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.14, 0.125, 0.11, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.58, 0.38, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="SliceInspectorHUD" type="CanvasLayer"]
+script = ExtResource("1_debug")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="TopRow" type="HBoxContainer" parent="RootMargin"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="TelemetryPanel" type="PanelContainer" parent="RootMargin/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="TelemetryMargin" type="MarginContainer" parent="RootMargin/TopRow/TelemetryPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="TelemetryLabel" type="Label" parent="RootMargin/TopRow/TelemetryPanel/TelemetryMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.90, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+text = "CRUCE DE SOMBRAS · Hito 1"
+
+[node name="Spacer" type="Control" parent="RootMargin/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RightControls" type="HBoxContainer" parent="RootMargin/TopRow"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="QualityButton" type="Button" parent="RootMargin/TopRow/RightControls"]
+custom_minimum_size = Vector2(148, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Calidad: Equilibrado"
+
+[node name="ToggleInfoButton" type="Button" parent="RootMargin/TopRow/RightControls"]
+custom_minimum_size = Vector2(88, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Info"
+
+[node name="BottomBar" type="HBoxContainer" parent="RootMargin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 10
+
+[node name="BtnCrossroads" type="Button" parent="RootMargin/BottomBar"]
+custom_minimum_size = Vector2(108, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Cruce"
+
+[node name="BtnVillage" type="Button" parent="RootMargin/BottomBar"]
+custom_minimum_size = Vector2(108, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Aldea"
+
+[node name="BtnForest" type="Button" parent="RootMargin/BottomBar"]
+custom_minimum_size = Vector2(108, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Bosque"
+
+[node name="BtnDetail" type="Button" parent="RootMargin/BottomBar"]
+custom_minimum_size = Vector2(128, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Detalle Suelo"
+
+[node name="BtnOverview" type="Button" parent="RootMargin/BottomBar"]
+custom_minimum_size = Vector2(108, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Aérea"

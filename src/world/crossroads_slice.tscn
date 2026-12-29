@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://src/world/environment_rig.tscn" id="1_env"]
+[ext_resource type="Script" path="res://src/world/terrain/terrain_controller.gd" id="2_terrain"]
+[ext_resource type="Script" path="res://src/world/slice_preview_camera.gd" id="3_cam"]
+[ext_resource type="PackedScene" path="res://src/ui/slice_inspector_hud.tscn" id="4_hud"]
+
+[node name="CrossroadsSlice" type="Node3D"]
+
+[node name="EnvironmentRig" parent="." instance=ExtResource("1_env")]
+
+[node name="Terrain" type="Node3D" parent="."]
+script = ExtResource("2_terrain")
+
+[node name="SlicePreviewCamera" type="Node3D" parent="."]
+script = ExtResource("3_cam")
+terrain_path = NodePath("../Terrain")
+
+[node name="Camera3D" type="Camera3D" parent="SlicePreviewCamera"]
+current = true
+fov = 60.0
+near = 0.15
+far = 350.0
+
+[node name="SliceInspectorHUD" parent="." instance=ExtResource("4_hud")]
+preview_camera_path = NodePath("../SlicePreviewCamera")
+terrain_path = NodePath("../Terrain")
