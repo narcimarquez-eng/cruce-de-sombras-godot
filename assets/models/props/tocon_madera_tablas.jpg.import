@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djs1tyblhc375"
-path="res://.godot/imported/tocon_madera_tablas.jpg-ba87226756399875a1b7a94f1fc9e6cb.ctex"
+path.s3tc="res://.godot/imported/tocon_madera_tablas.jpg-ba87226756399875a1b7a94f1fc9e6cb.s3tc.ctex"
+path.etc2="res://.godot/imported/tocon_madera_tablas.jpg-ba87226756399875a1b7a94f1fc9e6cb.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c43f29a3fa8c7871962932e395ff3c9b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/props/tocon_madera_tablas.jpg"
-dest_files=["res://.godot/imported/tocon_madera_tablas.jpg-ba87226756399875a1b7a94f1fc9e6cb.ctex"]
+dest_files=["res://.godot/imported/tocon_madera_tablas.jpg-ba87226756399875a1b7a94f1fc9e6cb.s3tc.ctex", "res://.godot/imported/tocon_madera_tablas.jpg-ba87226756399875a1b7a94f1fc9e6cb.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dg6lr535nqh2i"
-path="res://.godot/imported/wine_barrel_01_wine_barrel_01_metal-wine_barrel_01_rough.webp-7517f7d98bb9fb0505788fee31f5d00e.ctex"
+path.s3tc="res://.godot/imported/wine_barrel_01_wine_barrel_01_metal-wine_barrel_01_rough.webp-7517f7d98bb9fb0505788fee31f5d00e.s3tc.ctex"
+path.etc2="res://.godot/imported/wine_barrel_01_wine_barrel_01_metal-wine_barrel_01_rough.webp-7517f7d98bb9fb0505788fee31f5d00e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5fcb2405812c28b6a7964153d7215e9e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/props/wine_barrel_01_wine_barrel_01_metal-wine_barrel_01_rough.webp"
-dest_files=["res://.godot/imported/wine_barrel_01_wine_barrel_01_metal-wine_barrel_01_rough.webp-7517f7d98bb9fb0505788fee31f5d00e.ctex"]
+dest_files=["res://.godot/imported/wine_barrel_01_wine_barrel_01_metal-wine_barrel_01_rough.webp-7517f7d98bb9fb0505788fee31f5d00e.s3tc.ctex", "res://.godot/imported/wine_barrel_01_wine_barrel_01_metal-wine_barrel_01_rough.webp-7517f7d98bb9fb0505788fee31f5d00e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

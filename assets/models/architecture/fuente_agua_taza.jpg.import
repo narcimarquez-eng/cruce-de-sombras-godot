@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpjyablrfatrd"
-path="res://.godot/imported/fuente_agua_taza.jpg-15b888edc541e051c48a329cf11d6085.ctex"
+path.s3tc="res://.godot/imported/fuente_agua_taza.jpg-15b888edc541e051c48a329cf11d6085.s3tc.ctex"
+path.etc2="res://.godot/imported/fuente_agua_taza.jpg-15b888edc541e051c48a329cf11d6085.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6db81813843acff96cf8530c212a8076"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/architecture/fuente_agua_taza.jpg"
-dest_files=["res://.godot/imported/fuente_agua_taza.jpg-15b888edc541e051c48a329cf11d6085.ctex"]
+dest_files=["res://.godot/imported/fuente_agua_taza.jpg-15b888edc541e051c48a329cf11d6085.s3tc.ctex", "res://.godot/imported/fuente_agua_taza.jpg-15b888edc541e051c48a329cf11d6085.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

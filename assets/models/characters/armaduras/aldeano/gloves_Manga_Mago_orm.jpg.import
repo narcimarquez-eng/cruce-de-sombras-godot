@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gsxw3mu6v7k7"
-path="res://.godot/imported/gloves_Manga_Mago_orm.jpg-b88825be6820e06491dacdf5d1fbd185.ctex"
+path.s3tc="res://.godot/imported/gloves_Manga_Mago_orm.jpg-b88825be6820e06491dacdf5d1fbd185.s3tc.ctex"
+path.etc2="res://.godot/imported/gloves_Manga_Mago_orm.jpg-b88825be6820e06491dacdf5d1fbd185.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "307c8a2a8af32cebcbe81e9bacff566a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/aldeano/gloves_Manga_Mago_orm.jpg"
-dest_files=["res://.godot/imported/gloves_Manga_Mago_orm.jpg-b88825be6820e06491dacdf5d1fbd185.ctex"]
+dest_files=["res://.godot/imported/gloves_Manga_Mago_orm.jpg-b88825be6820e06491dacdf5d1fbd185.s3tc.ctex", "res://.godot/imported/gloves_Manga_Mago_orm.jpg-b88825be6820e06491dacdf5d1fbd185.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

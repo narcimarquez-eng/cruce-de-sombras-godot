@@ -161,6 +161,7 @@ func _on_damaged(_amount: float, source_pos: Vector3) -> void:
 	state = State.HIT_STUN
 	_state_timer = 0.40
 	_play_anim("Hit", true)
+	AudioManager.play_sfx("wolf_hit", -3.0, 0.09)
 	boss_status_changed.emit("%s · %s" % [enemy_name, enemy_title], health.current_hp, health.max_hp, true)
 	_refresh_nameplate()
 
@@ -175,6 +176,7 @@ func _on_died() -> void:
 	hurtbox.set_deferred("monitorable", false)
 	velocity = Vector3.ZERO
 	_play_anim("Death", true)
+	AudioManager.play_sfx("wolf_death", -1.5, 0.05)
 	boss_status_changed.emit("%s · Derrotado" % enemy_name, 0.0, health.max_hp, true)
 	_refresh_nameplate()
 
@@ -307,6 +309,7 @@ func _physics_process(delta: float) -> void:
 				_state_timer = 0.95
 				_hitbox_on = false
 				_play_anim("Attack", true)
+				AudioManager.play_sfx("wolf_bite", -2.5, 0.08)
 				_refresh_nameplate()
 
 		State.ATTACK:
@@ -376,4 +379,5 @@ func _physics_process(delta: float) -> void:
 func _enter_chase() -> void:
 	_engaged_once = true
 	state = State.CHASE
+	AudioManager.play_sfx("wolf_growl", -3.0, 0.07)
 	boss_status_changed.emit("%s · %s" % [enemy_name, enemy_title], health.current_hp, health.max_hp, true)

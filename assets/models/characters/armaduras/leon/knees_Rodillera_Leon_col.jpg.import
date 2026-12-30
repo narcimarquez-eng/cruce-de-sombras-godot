@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c70vghu4qutd0"
-path="res://.godot/imported/knees_Rodillera_Leon_col.jpg-438bc36cab5054b175a58f49dad5b8b5.ctex"
+path.s3tc="res://.godot/imported/knees_Rodillera_Leon_col.jpg-438bc36cab5054b175a58f49dad5b8b5.s3tc.ctex"
+path.etc2="res://.godot/imported/knees_Rodillera_Leon_col.jpg-438bc36cab5054b175a58f49dad5b8b5.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e7032bdb6cb016bfc7d3d857b6e461d7"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/leon/knees_Rodillera_Leon_col.jpg"
-dest_files=["res://.godot/imported/knees_Rodillera_Leon_col.jpg-438bc36cab5054b175a58f49dad5b8b5.ctex"]
+dest_files=["res://.godot/imported/knees_Rodillera_Leon_col.jpg-438bc36cab5054b175a58f49dad5b8b5.s3tc.ctex", "res://.godot/imported/knees_Rodillera_Leon_col.jpg-438bc36cab5054b175a58f49dad5b8b5.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -17,6 +17,7 @@ GameManager="*res://src/core/game_manager.gd"
 RenderProfile="*res://src/core/render_profile.gd"
 MaterialLibrary="*res://src/core/material_library.gd"
 SurfaceRegistry="*res://src/core/surface_registry.gd"
+AudioManager="*res://src/core/audio_manager.gd"
 
 [display]
 

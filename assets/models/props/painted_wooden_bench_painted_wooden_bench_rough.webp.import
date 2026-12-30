@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvuaos0qyvmoe"
-path="res://.godot/imported/painted_wooden_bench_painted_wooden_bench_rough.webp-0233193578d65c6bde316f77e84dcbcb.ctex"
+path.s3tc="res://.godot/imported/painted_wooden_bench_painted_wooden_bench_rough.webp-0233193578d65c6bde316f77e84dcbcb.s3tc.ctex"
+path.etc2="res://.godot/imported/painted_wooden_bench_painted_wooden_bench_rough.webp-0233193578d65c6bde316f77e84dcbcb.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d1d37cdaacd989685d09f46e7f40ada0"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/props/painted_wooden_bench_painted_wooden_bench_rough.webp"
-dest_files=["res://.godot/imported/painted_wooden_bench_painted_wooden_bench_rough.webp-0233193578d65c6bde316f77e84dcbcb.ctex"]
+dest_files=["res://.godot/imported/painted_wooden_bench_painted_wooden_bench_rough.webp-0233193578d65c6bde316f77e84dcbcb.s3tc.ctex", "res://.godot/imported/painted_wooden_bench_painted_wooden_bench_rough.webp-0233193578d65c6bde316f77e84dcbcb.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

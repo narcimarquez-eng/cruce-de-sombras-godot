@@ -9,7 +9,6 @@ extends Node3D
 const CASA_A := preload("res://assets/models/architecture/casa_pueblo_a.glb")
 const CASA_B := preload("res://assets/models/architecture/casa_pueblo_b.glb")
 const CASA_C := preload("res://assets/models/architecture/casa_pueblo_c.glb")
-const MURO_PATIO := preload("res://assets/models/architecture/muro_patio.glb")
 const FUENTE := preload("res://assets/models/architecture/fuente.glb")
 const TRONCO_CAIDO := preload("res://assets/models/foliage/tronco.glb")
 

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bed200jqpe7ev"
-path="res://.godot/imported/weapon_Espada_Leon_col.jpg-a7cb7e6a6a981c935327cb662efb80ba.ctex"
+path.s3tc="res://.godot/imported/weapon_Espada_Leon_col.jpg-a7cb7e6a6a981c935327cb662efb80ba.s3tc.ctex"
+path.etc2="res://.godot/imported/weapon_Espada_Leon_col.jpg-a7cb7e6a6a981c935327cb662efb80ba.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "48a5df6cfb74b014ac1b1e375522595f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/leon/weapon_Espada_Leon_col.jpg"
-dest_files=["res://.godot/imported/weapon_Espada_Leon_col.jpg-a7cb7e6a6a981c935327cb662efb80ba.ctex"]
+dest_files=["res://.godot/imported/weapon_Espada_Leon_col.jpg-a7cb7e6a6a981c935327cb662efb80ba.s3tc.ctex", "res://.godot/imported/weapon_Espada_Leon_col.jpg-a7cb7e6a6a981c935327cb662efb80ba.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

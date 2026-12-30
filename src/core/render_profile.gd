@@ -26,6 +26,7 @@ func get_preset_label(preset: int = current_preset) -> String:
 func cycle_preset() -> void:
 	var next_preset := (current_preset + 1) % 3
 	apply_preset(next_preset)
+	GameManager.save_settings()
 
 
 func apply_preset(preset: int) -> void:
@@ -34,6 +35,7 @@ func apply_preset(preset: int) -> void:
 	if vp == null:
 		return
 
+	var shadow_dist := 52.0
 	match current_preset:
 		Preset.PERFORMANCE:
 			vp.scaling_3d_scale = 0.78
@@ -42,6 +44,7 @@ func apply_preset(preset: int) -> void:
 			RenderingServer.directional_soft_shadow_filter_set_quality(
 				RenderingServer.SHADOW_QUALITY_SOFT_LOW
 			)
+			shadow_dist = 36.0
 		Preset.BALANCED:
 			vp.scaling_3d_scale = 0.90 if OS.has_feature("mobile") else 1.0
 			vp.msaa_3d = Viewport.MSAA_2X
@@ -49,6 +52,7 @@ func apply_preset(preset: int) -> void:
 			RenderingServer.directional_soft_shadow_filter_set_quality(
 				RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
 			)
+			shadow_dist = 52.0
 		Preset.HIGH:
 			vp.scaling_3d_scale = 1.0
 			vp.msaa_3d = Viewport.MSAA_4X if not OS.has_feature("mobile") else Viewport.MSAA_2X
@@ -56,6 +60,13 @@ func apply_preset(preset: int) -> void:
 			RenderingServer.directional_soft_shadow_filter_set_quality(
 				RenderingServer.SHADOW_QUALITY_SOFT_HIGH
 			)
+			shadow_dist = 60.0
+
+	var root_scene := get_tree().current_scene
+	if root_scene != null:
+		var sun := root_scene.find_child("DirectionalLight3D", true, false) as DirectionalLight3D
+		if sun != null:
+			sun.directional_shadow_max_distance = shadow_dist
 
 	MaterialLibrary.set_stochastic_enabled(current_preset != Preset.PERFORMANCE)
 	var label := get_preset_label(current_preset)

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b26at2b0kahev"
-path="res://.godot/imported/belt_Faja_Mago_col.jpg-499d0293c91fc24d623e7c7df15f05fb.ctex"
+path.s3tc="res://.godot/imported/belt_Faja_Mago_col.jpg-499d0293c91fc24d623e7c7df15f05fb.s3tc.ctex"
+path.etc2="res://.godot/imported/belt_Faja_Mago_col.jpg-499d0293c91fc24d623e7c7df15f05fb.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d2ad341c585079ac2aa004bfb0b07406"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/aldeano/belt_Faja_Mago_col.jpg"
-dest_files=["res://.godot/imported/belt_Faja_Mago_col.jpg-499d0293c91fc24d623e7c7df15f05fb.ctex"]
+dest_files=["res://.godot/imported/belt_Faja_Mago_col.jpg-499d0293c91fc24d623e7c7df15f05fb.s3tc.ctex", "res://.godot/imported/belt_Faja_Mago_col.jpg-499d0293c91fc24d623e7c7df15f05fb.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

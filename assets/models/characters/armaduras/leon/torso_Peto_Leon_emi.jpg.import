@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ct7462srk24bl"
-path="res://.godot/imported/torso_Peto_Leon_emi.jpg-559e63da16f3787ae550414c648d774d.ctex"
+path.s3tc="res://.godot/imported/torso_Peto_Leon_emi.jpg-559e63da16f3787ae550414c648d774d.s3tc.ctex"
+path.etc2="res://.godot/imported/torso_Peto_Leon_emi.jpg-559e63da16f3787ae550414c648d774d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "28b0ed9fc8b89e903d0fd2502b3756d6"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/leon/torso_Peto_Leon_emi.jpg"
-dest_files=["res://.godot/imported/torso_Peto_Leon_emi.jpg-559e63da16f3787ae550414c648d774d.ctex"]
+dest_files=["res://.godot/imported/torso_Peto_Leon_emi.jpg-559e63da16f3787ae550414c648d774d.s3tc.ctex", "res://.godot/imported/torso_Peto_Leon_emi.jpg-559e63da16f3787ae550414c648d774d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

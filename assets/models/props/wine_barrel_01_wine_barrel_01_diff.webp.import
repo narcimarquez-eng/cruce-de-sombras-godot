@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://emsduxqujsp1"
-path="res://.godot/imported/wine_barrel_01_wine_barrel_01_diff.webp-2d20e7f99cfcb2015a7c1e5e203b01ab.ctex"
+path.s3tc="res://.godot/imported/wine_barrel_01_wine_barrel_01_diff.webp-2d20e7f99cfcb2015a7c1e5e203b01ab.s3tc.ctex"
+path.etc2="res://.godot/imported/wine_barrel_01_wine_barrel_01_diff.webp-2d20e7f99cfcb2015a7c1e5e203b01ab.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4da3dec6a0624c938c7c5aabc3910807"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/props/wine_barrel_01_wine_barrel_01_diff.webp"
-dest_files=["res://.godot/imported/wine_barrel_01_wine_barrel_01_diff.webp-2d20e7f99cfcb2015a7c1e5e203b01ab.ctex"]
+dest_files=["res://.godot/imported/wine_barrel_01_wine_barrel_01_diff.webp-2d20e7f99cfcb2015a7c1e5e203b01ab.s3tc.ctex", "res://.godot/imported/wine_barrel_01_wine_barrel_01_diff.webp-2d20e7f99cfcb2015a7c1e5e203b01ab.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

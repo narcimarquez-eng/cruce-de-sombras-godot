@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhkuhmqm6bgaf"
-path="res://.godot/imported/tassets_Escarcela_Leon_orm.jpg-cd7a4330c3737a70c3669677ae3f4aa9.ctex"
+path.s3tc="res://.godot/imported/tassets_Escarcela_Leon_orm.jpg-cd7a4330c3737a70c3669677ae3f4aa9.s3tc.ctex"
+path.etc2="res://.godot/imported/tassets_Escarcela_Leon_orm.jpg-cd7a4330c3737a70c3669677ae3f4aa9.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9855ebe4e54cfb3d3081bb29f0aaa818"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/leon/tassets_Escarcela_Leon_orm.jpg"
-dest_files=["res://.godot/imported/tassets_Escarcela_Leon_orm.jpg-cd7a4330c3737a70c3669677ae3f4aa9.ctex"]
+dest_files=["res://.godot/imported/tassets_Escarcela_Leon_orm.jpg-cd7a4330c3737a70c3669677ae3f4aa9.s3tc.ctex", "res://.godot/imported/tassets_Escarcela_Leon_orm.jpg-cd7a4330c3737a70c3669677ae3f4aa9.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

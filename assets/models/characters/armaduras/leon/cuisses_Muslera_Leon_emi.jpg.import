@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://br2g5f6o3eqpj"
-path="res://.godot/imported/cuisses_Muslera_Leon_emi.jpg-652cc5de1f34c1f0a82f0244d6cf805e.ctex"
+path.s3tc="res://.godot/imported/cuisses_Muslera_Leon_emi.jpg-652cc5de1f34c1f0a82f0244d6cf805e.s3tc.ctex"
+path.etc2="res://.godot/imported/cuisses_Muslera_Leon_emi.jpg-652cc5de1f34c1f0a82f0244d6cf805e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c5c25dbc3ad29e95f9b832a8e906e9a9"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/leon/cuisses_Muslera_Leon_emi.jpg"
-dest_files=["res://.godot/imported/cuisses_Muslera_Leon_emi.jpg-652cc5de1f34c1f0a82f0244d6cf805e.ctex"]
+dest_files=["res://.godot/imported/cuisses_Muslera_Leon_emi.jpg-652cc5de1f34c1f0a82f0244d6cf805e.s3tc.ctex", "res://.godot/imported/cuisses_Muslera_Leon_emi.jpg-652cc5de1f34c1f0a82f0244d6cf805e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

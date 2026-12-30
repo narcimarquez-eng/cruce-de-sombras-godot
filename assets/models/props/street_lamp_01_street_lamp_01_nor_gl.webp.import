@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dq0agy8void6g"
-path="res://.godot/imported/street_lamp_01_street_lamp_01_nor_gl.webp-9968578debc359c5275c89a5612238a3.ctex"
+path.s3tc="res://.godot/imported/street_lamp_01_street_lamp_01_nor_gl.webp-9968578debc359c5275c89a5612238a3.s3tc.ctex"
+path.etc2="res://.godot/imported/street_lamp_01_street_lamp_01_nor_gl.webp-9968578debc359c5275c89a5612238a3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "884db272902a88bbd0754c7809b162f6"
@@ -14,17 +16,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/props/street_lamp_01_street_lamp_01_nor_gl.webp"
-dest_files=["res://.godot/imported/street_lamp_01_street_lamp_01_nor_gl.webp-9968578debc359c5275c89a5612238a3.ctex"]
+dest_files=["res://.godot/imported/street_lamp_01_street_lamp_01_nor_gl.webp-9968578debc359c5275c89a5612238a3.s3tc.ctex", "res://.godot/imported/street_lamp_01_street_lamp_01_nor_gl.webp-9968578debc359c5275c89a5612238a3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

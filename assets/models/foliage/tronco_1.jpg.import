@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyevy1080w6lm"
-path="res://.godot/imported/tronco_1.jpg-f820d0a12eff0072cce3428b20bf4804.ctex"
+path.s3tc="res://.godot/imported/tronco_1.jpg-f820d0a12eff0072cce3428b20bf4804.s3tc.ctex"
+path.etc2="res://.godot/imported/tronco_1.jpg-f820d0a12eff0072cce3428b20bf4804.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9fb64bf6c4d38b0ae0fd79279ed423f2"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/foliage/tronco_1.jpg"
-dest_files=["res://.godot/imported/tronco_1.jpg-f820d0a12eff0072cce3428b20bf4804.ctex"]
+dest_files=["res://.godot/imported/tronco_1.jpg-f820d0a12eff0072cce3428b20bf4804.s3tc.ctex", "res://.godot/imported/tronco_1.jpg-f820d0a12eff0072cce3428b20bf4804.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

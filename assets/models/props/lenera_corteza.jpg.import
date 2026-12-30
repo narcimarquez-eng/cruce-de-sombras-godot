@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5m3srxduh7k6"
-path="res://.godot/imported/lenera_corteza.jpg-b13ae8086c4d835d5162d0a5589d7c61.ctex"
+path.s3tc="res://.godot/imported/lenera_corteza.jpg-b13ae8086c4d835d5162d0a5589d7c61.s3tc.ctex"
+path.etc2="res://.godot/imported/lenera_corteza.jpg-b13ae8086c4d835d5162d0a5589d7c61.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "43cfed7b45d60ba7e430f2407fc982e2"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/props/lenera_corteza.jpg"
-dest_files=["res://.godot/imported/lenera_corteza.jpg-b13ae8086c4d835d5162d0a5589d7c61.ctex"]
+dest_files=["res://.godot/imported/lenera_corteza.jpg-b13ae8086c4d835d5162d0a5589d7c61.s3tc.ctex", "res://.godot/imported/lenera_corteza.jpg-b13ae8086c4d835d5162d0a5589d7c61.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

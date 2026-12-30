@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbjccvl5r7oxm"
-path="res://.godot/imported/belt_Cinturon_Leon_col.jpg-23a4c9dbda602bc81d81b0eb3785c6b1.ctex"
+path.s3tc="res://.godot/imported/belt_Cinturon_Leon_col.jpg-23a4c9dbda602bc81d81b0eb3785c6b1.s3tc.ctex"
+path.etc2="res://.godot/imported/belt_Cinturon_Leon_col.jpg-23a4c9dbda602bc81d81b0eb3785c6b1.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "db5ff87c914d7d9b02eb0ccd9375152d"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/leon/belt_Cinturon_Leon_col.jpg"
-dest_files=["res://.godot/imported/belt_Cinturon_Leon_col.jpg-23a4c9dbda602bc81d81b0eb3785c6b1.ctex"]
+dest_files=["res://.godot/imported/belt_Cinturon_Leon_col.jpg-23a4c9dbda602bc81d81b0eb3785c6b1.s3tc.ctex", "res://.godot/imported/belt_Cinturon_Leon_col.jpg-23a4c9dbda602bc81d81b0eb3785c6b1.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

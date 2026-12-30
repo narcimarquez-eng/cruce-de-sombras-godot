@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c62cc4tx8mtsj"
-path="res://.godot/imported/boots_Bota_Mago_col.jpg-4858497db37ddbd71ebba8c295609ba3.ctex"
+path.s3tc="res://.godot/imported/boots_Bota_Mago_col.jpg-4858497db37ddbd71ebba8c295609ba3.s3tc.ctex"
+path.etc2="res://.godot/imported/boots_Bota_Mago_col.jpg-4858497db37ddbd71ebba8c295609ba3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9f956a794c56daf69795e2da3ff5d658"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/aldeano/boots_Bota_Mago_col.jpg"
-dest_files=["res://.godot/imported/boots_Bota_Mago_col.jpg-4858497db37ddbd71ebba8c295609ba3.ctex"]
+dest_files=["res://.godot/imported/boots_Bota_Mago_col.jpg-4858497db37ddbd71ebba8c295609ba3.s3tc.ctex", "res://.godot/imported/boots_Bota_Mago_col.jpg-4858497db37ddbd71ebba8c295609ba3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

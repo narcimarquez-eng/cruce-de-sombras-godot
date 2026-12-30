@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://duary2tsrofcu"
-path="res://.godot/imported/helmet_Corona_Leon_nor.jpg-1960c7f64dba6b1b72db5359ca1fe9dc.ctex"
+path.s3tc="res://.godot/imported/helmet_Corona_Leon_nor.jpg-1960c7f64dba6b1b72db5359ca1fe9dc.s3tc.ctex"
+path.etc2="res://.godot/imported/helmet_Corona_Leon_nor.jpg-1960c7f64dba6b1b72db5359ca1fe9dc.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c69509894ed24507833b8facec9ff549"
@@ -14,17 +16,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/leon/helmet_Corona_Leon_nor.jpg"
-dest_files=["res://.godot/imported/helmet_Corona_Leon_nor.jpg-1960c7f64dba6b1b72db5359ca1fe9dc.ctex"]
+dest_files=["res://.godot/imported/helmet_Corona_Leon_nor.jpg-1960c7f64dba6b1b72db5359ca1fe9dc.s3tc.ctex", "res://.godot/imported/helmet_Corona_Leon_nor.jpg-1960c7f64dba6b1b72db5359ca1fe9dc.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

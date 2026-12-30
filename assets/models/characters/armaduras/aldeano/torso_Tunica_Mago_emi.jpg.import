@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvn670xg2r222"
-path="res://.godot/imported/torso_Tunica_Mago_emi.jpg-b364eb13ff621f6481b5ec6a3ce8c571.ctex"
+path.s3tc="res://.godot/imported/torso_Tunica_Mago_emi.jpg-b364eb13ff621f6481b5ec6a3ce8c571.s3tc.ctex"
+path.etc2="res://.godot/imported/torso_Tunica_Mago_emi.jpg-b364eb13ff621f6481b5ec6a3ce8c571.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "93d4961e976204eee39ed253cbff2324"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/aldeano/torso_Tunica_Mago_emi.jpg"
-dest_files=["res://.godot/imported/torso_Tunica_Mago_emi.jpg-b364eb13ff621f6481b5ec6a3ce8c571.ctex"]
+dest_files=["res://.godot/imported/torso_Tunica_Mago_emi.jpg-b364eb13ff621f6481b5ec6a3ce8c571.s3tc.ctex", "res://.godot/imported/torso_Tunica_Mago_emi.jpg-b364eb13ff621f6481b5ec6a3ce8c571.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

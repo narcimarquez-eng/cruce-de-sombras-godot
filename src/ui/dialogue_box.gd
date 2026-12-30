@@ -50,6 +50,7 @@ func open_dialogue(data: DialogueData) -> void:
 	speaker_label.text = data.speaker_name
 	title_label.text = data.speaker_title
 	visible = true
+	AudioManager.play_sfx("dialogue_open", -4.0, 0.03)
 	dialogue_started.emit()
 	_show_node(0)
 
@@ -97,7 +98,10 @@ func _add_button(label_text: String, target_index: int) -> void:
 	btn.add_theme_stylebox_override("hover", _choice_hover_style)
 	btn.add_theme_stylebox_override("pressed", _choice_hover_style)
 	btn.add_theme_stylebox_override("focus", _choice_hover_style)
-	btn.pressed.connect(func() -> void: _show_node(target_index))
+	btn.pressed.connect(func() -> void:
+		AudioManager.play_sfx("ui_click", -5.0, 0.04)
+		_show_node(target_index)
+	)
 	choices_box.add_child(btn)
 
 

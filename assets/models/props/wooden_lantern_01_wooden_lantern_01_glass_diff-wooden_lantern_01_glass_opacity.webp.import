@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bk1v1r02cdx52"
-path="res://.godot/imported/wooden_lantern_01_wooden_lantern_01_glass_diff-wooden_lantern_01_glass_opacity.webp-f234253d63cf31f117c22acdf99ea3ae.ctex"
+path.s3tc="res://.godot/imported/wooden_lantern_01_wooden_lantern_01_glass_diff-wooden_lantern_01_glass_opacity.webp-f234253d63cf31f117c22acdf99ea3ae.s3tc.ctex"
+path.etc2="res://.godot/imported/wooden_lantern_01_wooden_lantern_01_glass_diff-wooden_lantern_01_glass_opacity.webp-f234253d63cf31f117c22acdf99ea3ae.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3d994a1278c9195bb9405603cefe1f39"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/props/wooden_lantern_01_wooden_lantern_01_glass_diff-wooden_lantern_01_glass_opacity.webp"
-dest_files=["res://.godot/imported/wooden_lantern_01_wooden_lantern_01_glass_diff-wooden_lantern_01_glass_opacity.webp-f234253d63cf31f117c22acdf99ea3ae.ctex"]
+dest_files=["res://.godot/imported/wooden_lantern_01_wooden_lantern_01_glass_diff-wooden_lantern_01_glass_opacity.webp-f234253d63cf31f117c22acdf99ea3ae.s3tc.ctex", "res://.godot/imported/wooden_lantern_01_wooden_lantern_01_glass_diff-wooden_lantern_01_glass_opacity.webp-f234253d63cf31f117c22acdf99ea3ae.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

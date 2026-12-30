@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ljb22yei3ufe"
-path="res://.godot/imported/fuente_piedra_fuente.jpg-b595078d2aa0c7b36e39de3bba134b76.ctex"
+path.s3tc="res://.godot/imported/fuente_piedra_fuente.jpg-b595078d2aa0c7b36e39de3bba134b76.s3tc.ctex"
+path.etc2="res://.godot/imported/fuente_piedra_fuente.jpg-b595078d2aa0c7b36e39de3bba134b76.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fe0370c1c82b111fa36ce1e6d8451c76"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/architecture/fuente_piedra_fuente.jpg"
-dest_files=["res://.godot/imported/fuente_piedra_fuente.jpg-b595078d2aa0c7b36e39de3bba134b76.ctex"]
+dest_files=["res://.godot/imported/fuente_piedra_fuente.jpg-b595078d2aa0c7b36e39de3bba134b76.s3tc.ctex", "res://.godot/imported/fuente_piedra_fuente.jpg-b595078d2aa0c7b36e39de3bba134b76.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

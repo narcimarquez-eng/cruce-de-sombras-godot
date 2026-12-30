@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5c25hkqioapd"
-path="res://.godot/imported/demonio_lobo_3.jpg-64056a9befb0a92a6d346d9f268d152f.ctex"
+path.s3tc="res://.godot/imported/demonio_lobo_3.jpg-64056a9befb0a92a6d346d9f268d152f.s3tc.ctex"
+path.etc2="res://.godot/imported/demonio_lobo_3.jpg-64056a9befb0a92a6d346d9f268d152f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "db688e321e1daeb1d71e6048fc6e2dc3"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/enemies/fenrok/demonio_lobo_3.jpg"
-dest_files=["res://.godot/imported/demonio_lobo_3.jpg-64056a9befb0a92a6d346d9f268d152f.ctex"]
+dest_files=["res://.godot/imported/demonio_lobo_3.jpg-64056a9befb0a92a6d346d9f268d152f.s3tc.ctex", "res://.godot/imported/demonio_lobo_3.jpg-64056a9befb0a92a6d346d9f268d152f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

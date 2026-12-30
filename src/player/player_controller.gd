@@ -69,6 +69,7 @@ func _ready() -> void:
 		health.died.connect(_on_player_died)
 	if sword_hitbox != null:
 		sword_hitbox.hit_landed.connect(func(_area: Area3D) -> void:
+			AudioManager.play_sfx("sword_hit", -2.0, 0.08)
 			combat_feedback.emit("Impacto crítico" if _attack_combo == 2 else "Corte certero")
 		)
 	# Orientar cámara mirando hacia el poste del cruce y la aldea al arrancar
@@ -175,6 +176,7 @@ func request_attack() -> void:
 	_attack_forward.y = 0.0
 	_attack_forward = _attack_forward.normalized()
 	character_rig.trigger_attack_pose(_attack_combo, attack_duration)
+	AudioManager.play_sfx("sword_swing", -2.5, 0.09)
 
 
 func request_dodge() -> void:
@@ -197,16 +199,19 @@ func request_dodge() -> void:
 	_dodge_timer = dodge_duration
 	_dodge_cooldown_timer = dodge_duration + dodge_cooldown
 	_face_direction(_dodge_dir, 1.0)
+	AudioManager.play_sfx("dodge_whoosh", -3.0, 0.08)
 
 
 func _on_player_damaged(amount: float, _source_pos: Vector3) -> void:
 	if _is_blocking:
 		stamina = maxf(0.0, stamina - 18.0)
 		_stamina_pause = 0.75
+		AudioManager.play_sfx("shield_block", -1.5, 0.06)
 		combat_feedback.emit("¡Bloqueado! (-%d)" % int(round(amount)))
 		if stamina < 14.0:
 			set_blocking(false)
 	else:
+		AudioManager.play_sfx("player_hurt", -2.0, 0.07)
 		character_rig.trigger_hit_recoil(0.24)
 		combat_feedback.emit("-%d PV" % int(round(amount)))
 	_emit_stats()
@@ -369,13 +374,15 @@ func _face_direction(dir: Vector3, weight: float) -> void:
 
 
 func _on_footstep() -> void:
-	_refresh_surface()
+	var s_id := _refresh_surface()
+	AudioManager.play_footstep(s_id)
 
 
-func _refresh_surface() -> void:
+func _refresh_surface() -> int:
 	var n_y := get_floor_normal().y if is_on_floor() else 1.0
 	var s_id := SurfaceRegistry.get_surface_at(global_position.x, global_position.z, n_y)
 	var s_name := SurfaceRegistry.get_surface_name(s_id)
 	if s_name != current_surface_name:
 		current_surface_name = s_name
 		surface_changed.emit(current_surface_name)
+	return s_id

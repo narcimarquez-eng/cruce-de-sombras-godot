@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgj1b3nw4tets"
-path="res://.godot/imported/tassets_Falda_Mago_nor.jpg-7856f6f1115d5ae573b77d18ca5f1705.ctex"
+path.s3tc="res://.godot/imported/tassets_Falda_Mago_nor.jpg-7856f6f1115d5ae573b77d18ca5f1705.s3tc.ctex"
+path.etc2="res://.godot/imported/tassets_Falda_Mago_nor.jpg-7856f6f1115d5ae573b77d18ca5f1705.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9e18cf4eb00f48a8920ea3fd4dde1c29"
@@ -14,17 +16,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/aldeano/tassets_Falda_Mago_nor.jpg"
-dest_files=["res://.godot/imported/tassets_Falda_Mago_nor.jpg-7856f6f1115d5ae573b77d18ca5f1705.ctex"]
+dest_files=["res://.godot/imported/tassets_Falda_Mago_nor.jpg-7856f6f1115d5ae573b77d18ca5f1705.s3tc.ctex", "res://.godot/imported/tassets_Falda_Mago_nor.jpg-7856f6f1115d5ae573b77d18ca5f1705.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

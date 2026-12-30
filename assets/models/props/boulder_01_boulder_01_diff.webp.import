@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d10pkbhrl8mne"
-path="res://.godot/imported/boulder_01_boulder_01_diff.webp-23499cde4984647e6bff5387a927a13b.ctex"
+path.s3tc="res://.godot/imported/boulder_01_boulder_01_diff.webp-23499cde4984647e6bff5387a927a13b.s3tc.ctex"
+path.etc2="res://.godot/imported/boulder_01_boulder_01_diff.webp-23499cde4984647e6bff5387a927a13b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "99544a88a0f5de27a73eac901fdb1d8e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/props/boulder_01_boulder_01_diff.webp"
-dest_files=["res://.godot/imported/boulder_01_boulder_01_diff.webp-23499cde4984647e6bff5387a927a13b.ctex"]
+dest_files=["res://.godot/imported/boulder_01_boulder_01_diff.webp-23499cde4984647e6bff5387a927a13b.s3tc.ctex", "res://.godot/imported/boulder_01_boulder_01_diff.webp-23499cde4984647e6bff5387a927a13b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

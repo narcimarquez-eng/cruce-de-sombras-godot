@@ -1,6 +1,7 @@
 extends CanvasLayer
-## HUD híbrido (Hito 5): modo Jugador 3ª persona (joystick, Atacar, Escudo, Esquiva, Correr,
-## Hablar, barras de Vida/Resistencia, barra de jefe Fenrok y diálogo) y modo Mapa.
+## HUD híbrido (v1.0 Vertical Slice): modo Jugador 3ª persona (joystick, Atacar, Escudo,
+## Esquiva, Correr, Hablar, barras numéricas PV/RES, barra de Fenrok, diálogo y Audio ON/OFF)
+## y modo Mapa de inspección.
 
 @export var player_path: NodePath
 @export var enemy_path: NodePath
@@ -21,6 +22,7 @@ var _feedback_timer: float = 0.0
 @onready var telemetry_label: Label = $RootMargin/TopRow/TelemetryPanel/TelemetryMargin/TelemetryLabel
 @onready var mode_button: Button = $RootMargin/TopRow/RightControls/ModeButton
 @onready var quality_button: Button = $RootMargin/TopRow/RightControls/QualityButton
+@onready var mute_button: Button = $RootMargin/TopRow/RightControls/MuteButton
 @onready var toggle_info_button: Button = $RootMargin/TopRow/RightControls/ToggleInfoButton
 @onready var bottom_views: HBoxContainer = $RootMargin/BottomBar
 @onready var touch_controls: Control = $RootMargin/TouchControls
@@ -29,7 +31,9 @@ var _feedback_timer: float = 0.0
 @onready var boss_hp_bar: ProgressBar = $RootMargin/TouchControls/BossBarPanel/BossMargin/VBox/BossHPBar
 @onready var combat_feedback_label: Label = $RootMargin/TouchControls/CombatFeedback
 @onready var hp_bar: ProgressBar = $RootMargin/TouchControls/PlayerBars/Margin/VBox/HPBar
+@onready var hp_label: Label = $RootMargin/TouchControls/PlayerBars/Margin/VBox/HPBar/HPLabel
 @onready var stamina_bar: ProgressBar = $RootMargin/TouchControls/PlayerBars/Margin/VBox/StaminaBar
+@onready var stamina_label: Label = $RootMargin/TouchControls/PlayerBars/Margin/VBox/StaminaBar/StaminaLabel
 @onready var joystick: VirtualJoystick = $RootMargin/TouchControls/VirtualJoystick
 @onready var interact_button: Button = $RootMargin/TouchControls/InteractButton
 @onready var attack_button: Button = $RootMargin/TouchControls/AttackButton
@@ -51,6 +55,7 @@ func _ready() -> void:
 
 	GameManager.debug_toggled.connect(_on_debug_toggled)
 	RenderProfile.preset_applied.connect(_on_preset_applied)
+	AudioManager.mute_changed.connect(_on_mute_changed)
 
 	_connect_view_button("RootMargin/BottomBar/BtnCrossroads", "crossroads")
 	_connect_view_button("RootMargin/BottomBar/BtnVillage", "village_road")
@@ -59,12 +64,26 @@ func _ready() -> void:
 	_connect_view_button("RootMargin/BottomBar/BtnOverview", "overview")
 
 	mode_button.pressed.connect(func() -> void:
+		AudioManager.play_sfx("ui_click", -5.0, 0.04)
 		if dialogue_box != null and dialogue_box.is_open():
 			dialogue_box.close_dialogue()
 		_set_player_mode(not _player_mode)
 	)
-	quality_button.pressed.connect(func() -> void: RenderProfile.cycle_preset())
-	toggle_info_button.pressed.connect(func() -> void: GameManager.set_debug_overlay(not GameManager.debug_overlay_enabled))
+	quality_button.pressed.connect(func() -> void:
+		AudioManager.play_sfx("ui_click", -5.0, 0.04)
+		RenderProfile.cycle_preset()
+	)
+	if mute_button != null:
+		mute_button.pressed.connect(func() -> void:
+			var now_muted := AudioManager.toggle_mute()
+			GameManager.save_settings()
+			if not now_muted:
+				AudioManager.play_sfx("ui_click", -5.0, 0.04)
+		)
+	toggle_info_button.pressed.connect(func() -> void:
+		AudioManager.play_sfx("ui_click", -5.0, 0.04)
+		GameManager.set_debug_overlay(not GameManager.debug_overlay_enabled)
+	)
 
 	if joystick != null:
 		joystick.direction_changed.connect(func(vec: Vector2) -> void:
@@ -73,6 +92,7 @@ func _ready() -> void:
 		)
 	if interact_button != null:
 		interact_button.pressed.connect(func() -> void:
+			AudioManager.play_sfx("ui_click", -5.0, 0.04)
 			if _player != null:
 				_player.request_interact()
 		)
@@ -97,6 +117,7 @@ func _ready() -> void:
 		)
 	if sprint_button != null:
 		sprint_button.pressed.connect(func() -> void:
+			AudioManager.play_sfx("ui_click", -5.0, 0.04)
 			_sprint_locked = not _sprint_locked
 			sprint_button.text = "Correr\nON" if _sprint_locked else "Correr"
 			if _player != null:
@@ -116,23 +137,33 @@ func _ready() -> void:
 		dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
 
 	_on_preset_applied(RenderProfile.current_preset, RenderProfile.get_preset_label())
+	_on_mute_changed(AudioManager.is_muted())
 	_on_debug_toggled(GameManager.debug_overlay_enabled)
 	_set_player_mode(true)
+
+
+func _on_mute_changed(muted: bool) -> void:
+	if mute_button != null:
+		mute_button.text = "Audio: OFF" if muted else "Audio: ON"
 
 
 func _on_player_stats_changed(hp: float, max_hp: float, sta: float, max_sta: float) -> void:
 	if hp_bar != null:
 		hp_bar.max_value = max_hp
 		hp_bar.value = hp
+	if hp_label != null:
+		hp_label.text = "PV %d/%d" % [int(round(hp)), int(round(max_hp))]
 	if stamina_bar != null:
 		stamina_bar.max_value = max_sta
 		stamina_bar.value = sta
+	if stamina_label != null:
+		stamina_label.text = "RES %d/%d" % [int(round(sta)), int(round(max_sta))]
 
 
 func _on_boss_status_changed(ename: String, hp: float, max_hp: float, visible_bar: bool) -> void:
 	if boss_bar_panel == null:
 		return
-	boss_name_label.text = ename
+	boss_name_label.text = "%s (%d/%d)" % [ename, int(round(hp)), int(round(max_hp))]
 	boss_hp_bar.max_value = max_hp
 	boss_hp_bar.value = hp
 	boss_bar_panel.visible = visible_bar and _player_mode
@@ -204,6 +235,7 @@ func _connect_view_button(node_path: String, view_id: String) -> void:
 	var btn := get_node_or_null(node_path) as Button
 	if btn != null:
 		btn.pressed.connect(func() -> void:
+			AudioManager.play_sfx("ui_click", -5.0, 0.04)
 			if _preview_camera != null:
 				_preview_camera.go_to_viewpoint(view_id, false)
 		)
@@ -259,7 +291,7 @@ func _process(delta: float) -> void:
 		hint = "Cerca de Bram · Pulsa [Hablar] o [E]"
 
 	telemetry_label.text = (
-		"CRUCE DE SOMBRAS · Hito 5 (Vulkan Mobile)\n"
+		"CRUCE DE SOMBRAS · v1.0 Vertical Slice (Vulkan Mobile)\n"
 		+ "FPS: %d  |  Draw Calls: %d  |  Tris: %d  |  VRAM: %.1f MB\n"
 		+ "Pos: (%.1f, %.1f) m  |  Cota: %.2f m  |  Suelo: %s\n"
 		+ "%s"

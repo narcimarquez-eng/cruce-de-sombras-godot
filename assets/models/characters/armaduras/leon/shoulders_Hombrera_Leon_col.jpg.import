@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjs0epg30i6yh"
-path="res://.godot/imported/shoulders_Hombrera_Leon_col.jpg-62b768f16fa0b9c7fb03a1d26d599178.ctex"
+path.s3tc="res://.godot/imported/shoulders_Hombrera_Leon_col.jpg-62b768f16fa0b9c7fb03a1d26d599178.s3tc.ctex"
+path.etc2="res://.godot/imported/shoulders_Hombrera_Leon_col.jpg-62b768f16fa0b9c7fb03a1d26d599178.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cde6a5e376743e420499e9735ba9209c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/armaduras/leon/shoulders_Hombrera_Leon_col.jpg"
-dest_files=["res://.godot/imported/shoulders_Hombrera_Leon_col.jpg-62b768f16fa0b9c7fb03a1d26d599178.ctex"]
+dest_files=["res://.godot/imported/shoulders_Hombrera_Leon_col.jpg-62b768f16fa0b9c7fb03a1d26d599178.s3tc.ctex", "res://.godot/imported/shoulders_Hombrera_Leon_col.jpg-62b768f16fa0b9c7fb03a1d26d599178.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
