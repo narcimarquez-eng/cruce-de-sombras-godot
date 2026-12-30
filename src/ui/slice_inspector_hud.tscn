@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/ui/debug_overlay.gd" id="1_debug"]
+[ext_resource type="Script" path="res://src/ui/virtual_joystick.gd" id="2_joy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.08, 0.075, 0.07, 0.78)
@@ -29,6 +30,22 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.18, 0.14, 0.10, 0.78)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.68, 0.42, 0.9)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
 
 [node name="SliceInspectorHUD" type="CanvasLayer"]
 script = ExtResource("1_debug")
@@ -66,8 +83,8 @@ theme_override_constants/margin_bottom = 8
 [node name="TelemetryLabel" type="Label" parent="RootMargin/TopRow/TelemetryPanel/TelemetryMargin"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.90, 0.82, 1)
-theme_override_font_sizes/font_size = 14
-text = "CRUCE DE SOMBRAS · Hito 1"
+theme_override_font_sizes/font_size = 13
+text = "CRUCE DE SOMBRAS · Hito 3"
 
 [node name="Spacer" type="Control" parent="RootMargin/TopRow"]
 layout_mode = 2
@@ -77,25 +94,83 @@ mouse_filter = 2
 [node name="RightControls" type="HBoxContainer" parent="RootMargin/TopRow"]
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
-[node name="QualityButton" type="Button" parent="RootMargin/TopRow/RightControls"]
-custom_minimum_size = Vector2(148, 44)
+[node name="ModeButton" type="Button" parent="RootMargin/TopRow/RightControls"]
+custom_minimum_size = Vector2(142, 42)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Cámara: Jugador"
+
+[node name="QualityButton" type="Button" parent="RootMargin/TopRow/RightControls"]
+custom_minimum_size = Vector2(142, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
+theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 text = "Calidad: Equilibrado"
 
 [node name="ToggleInfoButton" type="Button" parent="RootMargin/TopRow/RightControls"]
-custom_minimum_size = Vector2(88, 44)
+custom_minimum_size = Vector2(72, 42)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 text = "Info"
 
+[node name="TouchControls" type="Control" parent="RootMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="VirtualJoystick" type="Control" parent="RootMargin/TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -176.0
+offset_right = 176.0
+offset_bottom = -18.0
+grow_vertical = 0
+script = ExtResource("2_joy")
+
+[node name="ActionButtons" type="HBoxContainer" parent="RootMargin/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -214.0
+offset_top = -110.0
+offset_right = -18.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 14
+
+[node name="SprintButton" type="Button" parent="RootMargin/TouchControls/ActionButtons"]
+custom_minimum_size = Vector2(88, 82)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "Correr"
+
+[node name="DodgeButton" type="Button" parent="RootMargin/TouchControls/ActionButtons"]
+custom_minimum_size = Vector2(88, 82)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.90, 0.74, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+text = "Esquiva"
+
 [node name="BottomBar" type="HBoxContainer" parent="RootMargin"]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8

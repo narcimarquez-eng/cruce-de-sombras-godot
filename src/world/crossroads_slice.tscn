@@ -1,12 +1,13 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://src/world/environment_rig.tscn" id="1_env"]
 [ext_resource type="Script" path="res://src/world/terrain/terrain_controller.gd" id="2_terrain"]
 [ext_resource type="Script" path="res://src/world/dressing/macro_village.gd" id="3_macro"]
 [ext_resource type="Script" path="res://src/world/dressing/meso_props.gd" id="4_meso"]
 [ext_resource type="Script" path="res://src/world/dressing/micro_scatter.gd" id="5_micro"]
-[ext_resource type="Script" path="res://src/world/slice_preview_camera.gd" id="6_cam"]
-[ext_resource type="PackedScene" path="res://src/ui/slice_inspector_hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://src/player/player.tscn" id="6_player"]
+[ext_resource type="Script" path="res://src/world/slice_preview_camera.gd" id="7_cam"]
+[ext_resource type="PackedScene" path="res://src/ui/slice_inspector_hud.tscn" id="8_hud"]
 
 [node name="CrossroadsSlice" type="Node3D"]
 
@@ -30,16 +31,21 @@ script = ExtResource("5_micro")
 terrain_path = NodePath("../../Terrain")
 macro_village_path = NodePath("../MacroVillage")
 
+[node name="Player" parent="." instance=ExtResource("6_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.5, 4.2)
+terrain_path = NodePath("../Terrain")
+
 [node name="SlicePreviewCamera" type="Node3D" parent="."]
-script = ExtResource("6_cam")
+script = ExtResource("7_cam")
 terrain_path = NodePath("../Terrain")
 
 [node name="Camera3D" type="Camera3D" parent="SlicePreviewCamera"]
-current = true
+current = false
 fov = 60.0
 near = 0.15
 far = 350.0
 
-[node name="SliceInspectorHUD" parent="." instance=ExtResource("7_hud")]
+[node name="SliceInspectorHUD" parent="." instance=ExtResource("8_hud")]
+player_path = NodePath("../Player")
 preview_camera_path = NodePath("../SlicePreviewCamera")
 terrain_path = NodePath("../Terrain")

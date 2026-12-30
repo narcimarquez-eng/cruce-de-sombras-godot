@@ -55,5 +55,7 @@ Horneadas a glTF 2.0 y vestidas con materiales PBR 1K de Poly Haven en Godot:
 - `assets/models/foliage/weed_fern_wood_a.glb`, `weed_fern_wood_b.glb` (`woodFern`)
 - `assets/models/foliage/weed_shrub_yarrow.glb` (`yarrow`)
 
-## 4. Personajes modulares (Hitos 3–5)
-Origen previsto: `narcimarquez-eng/Armaduras-glb` (`piezas/`, `public/assets/aistudio/cabezas/`, `peinados/`), conservando `public/assets/aistudio/cabezas/LICENCIA.txt` al importar las piezas en Hito 3.
+## 4. Personajes modulares — `narcimarquez-eng/Armaduras-glb` (Hito 3)
+Origen: `narcimarquez-eng/Armaduras-glb` (`piezas/` y `public/assets/aistudio/cabezas/`).
+- **Cabeza, pelo y piel (`assets/models/characters/armaduras/head/`):** `cabeza.glb`, `piel_hombre.webp` (base y piel MakeHuman, **CC0 1.0** — detalle íntegro en `assets/models/characters/armaduras/head/LICENCIA.txt`) y `corto.glb` (cabello corto de `Armaduras-glb`, descuantizado a glTF 2.0 estándar sin `KHR_mesh_quantization` para Godot 4.5).
+- **Conjunto Protagonista «León Rugiente» (`assets/models/characters/armaduras/leon/`):** `helmet.glb` (`14.glb`), `shoulders.glb` (`17.glb`), `torso.glb` (`26.glb`), `gloves.glb` (`11.glb`), `belt.glb` (`14.glb`), `tassets.glb` (`16.glb`), `cuisses.glb` (`13.glb`), `knees.glb` (`13.glb`), `boots.glb` (`18.glb`), `weapon.glb` (`86.glb`), `shield.glb` (`16.glb`) — texturas embebidas redimensionadas a 512 px JPEG para rendimiento Android.
