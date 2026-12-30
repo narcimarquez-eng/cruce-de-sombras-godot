@@ -1,0 +1,93 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/ui/dialogue_box.gd" id="1_dlg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dlg_panel"]
+bg_color = Color(0.07, 0.065, 0.06, 0.91)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.63, 0.39, 0.92)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 10
+
+[node name="DialogueBox" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_dlg")
+
+[node name="CenterWrap" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -320.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Panel" type="PanelContainer" parent="CenterWrap"]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_dlg_panel")
+
+[node name="Margin" type="MarginContainer" parent="CenterWrap/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="CenterWrap/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="CenterWrap/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SpeakerLabel" type="Label" parent="CenterWrap/Panel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.80, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+text = "Bram"
+
+[node name="TitleLabel" type="Label" parent="CenterWrap/Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.76, 0.69, 0.56, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "Guarda del Cruce de Umbría"
+
+[node name="Separator" type="ColorRect" parent="CenterWrap/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.68, 0.54, 0.32, 0.55)
+
+[node name="BodyLabel" type="Label" parent="CenterWrap/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(636, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.90, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "..."
+autowrap_mode = 3
+
+[node name="ChoicesBox" type="VBoxContainer" parent="CenterWrap/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8

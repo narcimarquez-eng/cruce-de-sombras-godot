@@ -5,6 +5,8 @@ extends CharacterBody3D
 ## superficie en cada pisada y animación procedural del esqueleto `ArmadurasCharacter`.
 
 signal surface_changed(surface_name: String)
+signal interactable_changed(target: Node3D)
+signal interact_requested(target: Node3D)
 
 @export var terrain_path: NodePath
 @export var walk_speed: float = 3.8
@@ -19,7 +21,9 @@ var input_enabled: bool = true
 var virtual_move: Vector2 = Vector2.ZERO
 var virtual_sprint: bool = false
 var current_surface_name: String = "Calzada Empedrada"
+var nearby_interactable: Node3D = null
 
+var _dialogue_locked: bool = false
 var _is_dodging: bool = false
 var _dodge_timer: float = 0.0
 var _dodge_cooldown_timer: float = 0.0
@@ -48,6 +52,37 @@ func set_active_mode(enabled: bool) -> void:
 	camera_rig.set_camera_active(enabled)
 
 
+func set_nearby_interactable(target: Node3D) -> void:
+	if nearby_interactable != target:
+		nearby_interactable = target
+		interactable_changed.emit(target)
+
+
+func clear_nearby_interactable(target: Node3D) -> void:
+	if nearby_interactable == target:
+		nearby_interactable = null
+		interactable_changed.emit(null)
+
+
+func request_interact() -> void:
+	if not input_enabled or _dialogue_locked or nearby_interactable == null:
+		return
+	interact_requested.emit(nearby_interactable)
+
+
+func set_dialogue_locked(locked: bool, look_target: Vector3 = Vector3.ZERO) -> void:
+	_dialogue_locked = locked
+	if locked:
+		virtual_move = Vector2.ZERO
+		velocity.x = 0.0
+		velocity.z = 0.0
+		_is_dodging = false
+		var to_target := look_target - global_position
+		to_target.y = 0.0
+		if to_target.length_squared() > 0.01:
+			_face_direction(to_target.normalized(), 1.0)
+
+
 func set_virtual_move(vec: Vector2) -> void:
 	virtual_move = vec.limit_length(1.0)
 
@@ -57,7 +92,7 @@ func set_virtual_sprint(active: bool) -> void:
 
 
 func request_dodge() -> void:
-	if not input_enabled or _is_dodging or _dodge_cooldown_timer > 0.0:
+	if not input_enabled or _dialogue_locked or _is_dodging or _dodge_cooldown_timer > 0.0:
 		return
 	var dir := _get_world_move_direction()
 	if dir.length_squared() < 0.05:
@@ -70,7 +105,11 @@ func request_dodge() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if input_enabled and event.is_action_pressed("dodge"):
+	if not input_enabled or _dialogue_locked:
+		return
+	if event.is_action_pressed("interact"):
+		request_interact()
+	elif event.is_action_pressed("dodge"):
 		request_dodge()
 
 
@@ -82,6 +121,13 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= _gravity * delta
 	elif velocity.y < 0.0:
 		velocity.y = -0.1
+
+	if _dialogue_locked:
+		velocity.x = lerpf(velocity.x, 0.0, clampf(acceleration * delta, 0.0, 1.0))
+		velocity.z = lerpf(velocity.z, 0.0, clampf(acceleration * delta, 0.0, 1.0))
+		move_and_slide()
+		character_rig.update_animation(delta, 0.0, false, 0.0)
+		return
 
 	if _is_dodging:
 		_dodge_timer -= delta

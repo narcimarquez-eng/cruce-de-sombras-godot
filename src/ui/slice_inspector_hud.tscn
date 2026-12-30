@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://src/ui/debug_overlay.gd" id="1_debug"]
 [ext_resource type="Script" path="res://src/ui/virtual_joystick.gd" id="2_joy"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_box.tscn" id="3_dlg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.08, 0.075, 0.07, 0.78)
@@ -47,6 +48,22 @@ corner_radius_top_right = 40
 corner_radius_bottom_right = 40
 corner_radius_bottom_left = 40
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_interact"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.32, 0.23, 0.10, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.82, 0.44, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
 [node name="SliceInspectorHUD" type="CanvasLayer"]
 script = ExtResource("1_debug")
 
@@ -84,7 +101,7 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.90, 0.82, 1)
 theme_override_font_sizes/font_size = 13
-text = "CRUCE DE SOMBRAS · Hito 3"
+text = "CRUCE DE SOMBRAS · Hito 4"
 
 [node name="Spacer" type="Control" parent="RootMargin/TopRow"]
 layout_mode = 2
@@ -138,6 +155,27 @@ offset_bottom = -18.0
 grow_vertical = 0
 script = ExtResource("2_joy")
 
+[node name="InteractButton" type="Button" parent="RootMargin/TouchControls"]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -196.0
+offset_right = -24.0
+offset_bottom = -128.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_interact")
+theme_override_styles/hover = SubResource("StyleBoxFlat_interact")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_interact")
+text = "Hablar"
+
 [node name="ActionButtons" type="HBoxContainer" parent="RootMargin/TouchControls"]
 layout_mode = 1
 anchors_preset = 3
@@ -168,6 +206,9 @@ theme_override_colors/font_color = Color(0.98, 0.90, 0.74, 1)
 theme_override_font_sizes/font_size = 13
 theme_override_styles/normal = SubResource("StyleBoxFlat_action")
 text = "Esquiva"
+
+[node name="DialogueBox" parent="RootMargin" instance=ExtResource("3_dlg")]
+layout_mode = 2
 
 [node name="BottomBar" type="HBoxContainer" parent="RootMargin"]
 visible = false

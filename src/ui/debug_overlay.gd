@@ -9,6 +9,7 @@ extends CanvasLayer
 var _player: PlayerController = null
 var _preview_camera: SlicePreviewCamera = null
 var _terrain: TerrainController = null
+var _active_npc: Node3D = null
 var _player_mode: bool = true
 var _sprint_locked: bool = false
 var _update_accum: float = 0.0
@@ -21,8 +22,10 @@ var _update_accum: float = 0.0
 @onready var bottom_views: HBoxContainer = $RootMargin/BottomBar
 @onready var touch_controls: Control = $RootMargin/TouchControls
 @onready var joystick: VirtualJoystick = $RootMargin/TouchControls/VirtualJoystick
+@onready var interact_button: Button = $RootMargin/TouchControls/InteractButton
 @onready var dodge_button: Button = $RootMargin/TouchControls/ActionButtons/DodgeButton
 @onready var sprint_button: Button = $RootMargin/TouchControls/ActionButtons/SprintButton
+@onready var dialogue_box: DialogueBox = $RootMargin/DialogueBox
 
 
 func _ready() -> void:
@@ -42,7 +45,11 @@ func _ready() -> void:
 	_connect_view_button("RootMargin/BottomBar/BtnDetail", "blend_detail")
 	_connect_view_button("RootMargin/BottomBar/BtnOverview", "overview")
 
-	mode_button.pressed.connect(func() -> void: _set_player_mode(not _player_mode))
+	mode_button.pressed.connect(func() -> void:
+		if dialogue_box != null and dialogue_box.is_open():
+			dialogue_box.close_dialogue()
+		_set_player_mode(not _player_mode)
+	)
 	quality_button.pressed.connect(func() -> void: RenderProfile.cycle_preset())
 	toggle_info_button.pressed.connect(func() -> void: GameManager.set_debug_overlay(not GameManager.debug_overlay_enabled))
 
@@ -50,6 +57,11 @@ func _ready() -> void:
 		joystick.direction_changed.connect(func(vec: Vector2) -> void:
 			if _player != null:
 				_player.set_virtual_move(vec)
+		)
+	if interact_button != null:
+		interact_button.pressed.connect(func() -> void:
+			if _player != null:
+				_player.request_interact()
 		)
 	if dodge_button != null:
 		dodge_button.pressed.connect(func() -> void:
@@ -64,19 +76,65 @@ func _ready() -> void:
 				_player.set_virtual_sprint(_sprint_locked)
 		)
 
+	if _player != null:
+		_player.interactable_changed.connect(_on_interactable_changed)
+		_player.interact_requested.connect(_on_interact_requested)
+
+	if dialogue_box != null:
+		dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
+
 	_on_preset_applied(RenderProfile.current_preset, RenderProfile.get_preset_label())
 	_on_debug_toggled(GameManager.debug_overlay_enabled)
 	_set_player_mode(true)
 
 
+func _on_interactable_changed(target: Node3D) -> void:
+	if interact_button == null:
+		return
+	if target != null and _player_mode and (dialogue_box == null or not dialogue_box.is_open()):
+		var lbl := "Hablar"
+		if target.has_method("get_interact_label"):
+			lbl = str(target.call("get_interact_label"))
+		interact_button.text = lbl
+		interact_button.visible = true
+	else:
+		interact_button.visible = false
+
+
+func _on_interact_requested(target: Node3D) -> void:
+	if dialogue_box == null or target == null or not target.has_method("begin_dialogue"):
+		return
+	var data := target.call("begin_dialogue") as DialogueData
+	if data == null:
+		return
+	_active_npc = target
+	touch_controls.visible = false
+	if interact_button != null:
+		interact_button.visible = false
+	if _player != null:
+		_player.set_dialogue_locked(true, target.global_position)
+	dialogue_box.open_dialogue(data)
+
+
+func _on_dialogue_finished() -> void:
+	if _active_npc != null and _active_npc.has_method("end_dialogue"):
+		_active_npc.call("end_dialogue")
+	_active_npc = null
+	if _player != null:
+		_player.set_dialogue_locked(false)
+		_on_interactable_changed(_player.nearby_interactable)
+	touch_controls.visible = _player_mode
+
+
 func _set_player_mode(enabled: bool) -> void:
 	_player_mode = enabled
-	touch_controls.visible = enabled
+	touch_controls.visible = enabled and (dialogue_box == null or not dialogue_box.is_open())
 	bottom_views.visible = not enabled
 	mode_button.text = "Cámara: Jugador" if enabled else "Cámara: Mapa"
 
 	if _player != null:
 		_player.set_active_mode(enabled)
+		_on_interactable_changed(_player.nearby_interactable)
 	if _preview_camera != null:
 		_preview_camera.set_process(not enabled)
 		_preview_camera.set_process_unhandled_input(not enabled)
@@ -129,9 +187,16 @@ func _process(delta: float) -> void:
 			var normal := _terrain.get_normal_at(focus.x, focus.z)
 			surface_name = SurfaceRegistry.get_surface_name(SurfaceRegistry.get_surface_at(focus.x, focus.z, normal.y))
 
-	var hint := "Joystick izq · Arrastrar der cámara · Esquiva" if _player_mode else "Táctil: 1 dedo orbita · 2 dedos zoom/paneo"
+	var hint := "Joystick izq · Arrastrar der cámara · Esquiva"
+	if not _player_mode:
+		hint = "Táctil: 1 dedo orbita · 2 dedos zoom/paneo"
+	elif dialogue_box != null and dialogue_box.is_open():
+		hint = "En diálogo · [E]/Tocar para avanzar · [Esc] cerrar"
+	elif _player != null and _player.nearby_interactable != null:
+		hint = "Cerca de Bram · Pulsa [Hablar] o [E]"
+
 	telemetry_label.text = (
-		"CRUCE DE SOMBRAS · Hito 3 (Vulkan Mobile)\n"
+		"CRUCE DE SOMBRAS · Hito 4 (Vulkan Mobile)\n"
 		+ "FPS: %d  |  Draw Calls: %d  |  Tris: %d  |  VRAM: %.1f MB\n"
 		+ "Pos: (%.1f, %.1f) m  |  Cota: %.2f m  |  Suelo: %s\n"
 		+ "%s"

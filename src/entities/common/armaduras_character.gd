@@ -8,13 +8,20 @@ extends Node3D
 
 @export var skin_texture_path: String = "res://assets/models/characters/armaduras/head/piel_hombre.webp"
 @export var head_scene_path: String = "res://assets/models/characters/armaduras/head/cabeza.glb"
+@export var hair_scene_path: String = "res://assets/models/characters/armaduras/head/corto.glb"
+@export var hair_tint: Color = Color(0.14, 0.10, 0.075, 1.0)
+@export var skin_tint: Color = Color(0.84, 0.72, 0.64, 1.0)
 @export var armor_set_dir: String = "res://assets/models/characters/armaduras/leon"
+@export var armor_albedo_tint: Color = Color(1.0, 1.0, 1.0, 1.0)
+@export var disable_armor_emission: bool = false
 @export var include_helmet: bool = true
 @export var include_weapon: bool = true
 @export var include_shield: bool = true
 @export var underlayer_tint: Color = Color(0.14, 0.145, 0.16, 1.0)
 @export var underlayer_metallic: float = 0.72
 @export var underlayer_roughness: float = 0.56
+@export var idle_style: String = "combat"
+@export var weapon_mount_mode: String = "auto"
 
 # Posiciones de reposo exactas extraídas de `Armaduras-glb/piezas/` (metros, pies en y=0)
 const BONE_REST := {
@@ -54,6 +61,7 @@ var _stride_prev_sign: float = 1.0
 var _footstep_callback: Callable = Callable()
 var _action_timer: float = 0.0
 var _action_name: String = ""
+var _is_talking: bool = false
 
 
 func _ready() -> void:
@@ -62,6 +70,10 @@ func _ready() -> void:
 
 func set_footstep_callback(cb: Callable) -> void:
 	_footstep_callback = cb
+
+
+func set_talking(active: bool) -> void:
+	_is_talking = active
 
 
 func trigger_action_pose(action_name: String, duration: float = 0.35) -> void:
@@ -204,7 +216,7 @@ func _attach_head() -> void:
 	var skin_mat := StandardMaterial3D.new()
 	if not skin_texture_path.is_empty() and ResourceLoader.exists(skin_texture_path):
 		skin_mat.albedo_texture = load(skin_texture_path)
-	skin_mat.albedo_color = Color(0.84, 0.72, 0.64, 1.0)
+	skin_mat.albedo_color = skin_tint
 	skin_mat.roughness = 0.66
 	skin_mat.metallic = 0.0
 
@@ -215,19 +227,22 @@ func _attach_head() -> void:
 	# Ojos basados en las coordenadas exactas de `cabeza.glb` (`extras.ojos.base`)
 	_attach_eyes(head_bone)
 
-	# Pelo corto medieval ajustado bajo la corona de león
-	var hair_path := "res://assets/models/characters/armaduras/head/corto.glb"
-	if ResourceLoader.exists(hair_path):
-		var hair_scene := load(hair_path) as PackedScene
+	# Pelo modular (ajustado si lleva casco/corona o a volumen natural si va descubierto)
+	if not hair_scene_path.is_empty() and ResourceLoader.exists(hair_scene_path):
+		var hair_scene := load(hair_scene_path) as PackedScene
 		if hair_scene != null:
 			var hair_inst := hair_scene.instantiate() as Node3D
 			var hair_mat := StandardMaterial3D.new()
-			hair_mat.albedo_color = Color(0.14, 0.10, 0.075, 1.0)
+			hair_mat.albedo_color = hair_tint
 			hair_mat.roughness = 0.78
 			_apply_hair_mat(hair_inst, hair_mat)
-			# El GLB ya tiene el scale 0.5 horneado; 0.985 abraza el cráneo sin calvas en las sienes
-			hair_inst.scale = Vector3(0.99, 0.96, 0.99)
-			hair_inst.position = Vector3(0.0, 0.002, 0.0)
+			if include_helmet:
+				# El GLB ya tiene el scale 0.5 horneado; 0.99x0.96 abraza el cráneo sin calvas en las sienes
+				hair_inst.scale = Vector3(0.99, 0.96, 0.99)
+				hair_inst.position = Vector3(0.0, 0.002, 0.0)
+			else:
+				hair_inst.scale = Vector3(1.03, 1.02, 1.03)
+				hair_inst.position = Vector3(0.0, 0.005, 0.0)
 			head_bone.add_child(hair_inst)
 
 
@@ -339,11 +354,32 @@ func _attach_armor_pieces() -> void:
 		var inst := packed.instantiate() as Node3D
 		if fname == "shield.glb":
 			_attach_shield_on_forearm(inst)
+		elif fname == "weapon.glb" and weapon_mount_mode == "staff":
+			_attach_staff_in_hand(inst)
 		elif fname == "helmet.glb":
 			_attach_glb_bone_children(inst, 1.18, Vector3(0.0, 0.012, -0.002))
 		else:
 			_attach_glb_bone_children(inst)
 		inst.queue_free()
+
+
+func _attach_staff_in_hand(inst: Node3D) -> void:
+	var staff_mesh := _find_first_mesh(inst)
+	if staff_mesh == null:
+		return
+	var hand_r := _bones["hand_R"] as Node3D
+	var mount := Node3D.new()
+	mount.name = "StaffMount"
+	# Baculo_Recluta mide de y=-1.142 a y=+0.650; agarrado por el origen en hand_R la base roza el suelo
+	mount.position = Vector3(-0.025, 0.02, 0.025)
+	mount.scale = Vector3.ONE
+	hand_r.add_child(mount)
+
+	var copy := staff_mesh.duplicate() as MeshInstance3D
+	copy.transform = Transform3D.IDENTITY
+	copy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	_apply_armor_material_overrides(copy)
+	mount.add_child(copy)
 
 
 func _attach_shield_on_forearm(inst: Node3D) -> void:
@@ -362,6 +398,7 @@ func _attach_shield_on_forearm(inst: Node3D) -> void:
 	var copy := shield_mesh.duplicate() as MeshInstance3D
 	copy.transform = Transform3D.IDENTITY
 	copy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	_apply_armor_material_overrides(copy)
 	mount.add_child(copy)
 
 
@@ -389,10 +426,31 @@ func _attach_glb_bone_children(node: Node, extra_scale: float = 1.0, extra_offse
 			if c is Node3D:
 				var copy := (c as Node3D).duplicate() as Node3D
 				_ensure_shadow_casting(copy)
+				_apply_armor_material_overrides(copy)
 				adapter.add_child(copy)
 		return
 	for c in node.get_children():
 		_attach_glb_bone_children(c, extra_scale, extra_offset)
+
+
+func _apply_armor_material_overrides(node: Node) -> void:
+	var needs_tint := not armor_albedo_tint.is_equal_approx(Color.WHITE)
+	if not needs_tint and not disable_armor_emission:
+		return
+	if node is MeshInstance3D:
+		var mi := node as MeshInstance3D
+		if mi.mesh != null:
+			for s_idx in range(mi.mesh.get_surface_count()):
+				var base_mat := mi.get_active_material(s_idx)
+				if base_mat is StandardMaterial3D:
+					var dup := (base_mat as StandardMaterial3D).duplicate() as StandardMaterial3D
+					if needs_tint:
+						dup.albedo_color = dup.albedo_color * armor_albedo_tint
+					if disable_armor_emission:
+						dup.emission_enabled = false
+					mi.set_surface_override_material(s_idx, dup)
+	for c in node.get_children():
+		_apply_armor_material_overrides(c)
 
 
 func _ensure_shadow_casting(node: Node) -> void:
@@ -434,6 +492,30 @@ func update_animation(delta: float, speed_ratio: float, is_dodging: bool = false
 func _apply_idle_pose(phase: float) -> void:
 	var breath := sin(phase)
 	_hips_pivot.position.y = 1.151 + breath * 0.008
+
+	if idle_style == "villager":
+		var nod := sin(phase * 1.55) * 0.055 if _is_talking else 0.0
+		var gesture := sin(phase * 1.35) * 0.14 if _is_talking else 0.0
+		(_bones["Torso"] as Node3D).rotation = Vector3(breath * 0.018, 0.03 + nod * 0.25, 0.0)
+		(_bones["Head"] as Node3D).rotation = Vector3(-breath * 0.015 + nod, -0.03 + nod * 0.35, 0.0)
+
+		# Postura relajada de aldeano/guarda con báculo vertical apoyado junto al pie derecho
+		(_bones["UpperArm_R"] as Node3D).rotation = Vector3(0.08 + breath * 0.015, 0.02, 0.62)
+		(_bones["Forearm_R"] as Node3D).rotation = Vector3(-0.45, 0.0, 0.0)
+		# Compensar la rotación de brazo/antebrazo para mantener el báculo recto respecto al suelo
+		(_bones["hand_R"] as Node3D).rotation = Vector3(0.37, 0.0, -0.62)
+
+		(_bones["UpperArm_L"] as Node3D).rotation = Vector3(0.06 - breath * 0.015 - absf(gesture) * 0.8, -0.08, -0.62)
+		(_bones["Forearm_L"] as Node3D).rotation = Vector3(-0.22 - absf(gesture) * 2.2, 0.08, 0.0)
+
+		(_bones["Thigh_L"] as Node3D).rotation = Vector3(-0.02, 0.04, 0.01)
+		(_bones["Thigh_R"] as Node3D).rotation = Vector3(0.02, -0.04, -0.01)
+		(_bones["Shin_L"] as Node3D).rotation = Vector3(0.04, 0.0, 0.0)
+		(_bones["Shin_R"] as Node3D).rotation = Vector3(0.03, 0.0, 0.0)
+		(_bones["Ankle_L"] as Node3D).rotation = Vector3(-0.02, 0.0, 0.0)
+		(_bones["Ankle_R"] as Node3D).rotation = Vector3(-0.01, 0.0, 0.0)
+		return
+
 	(_bones["Torso"] as Node3D).rotation = Vector3(breath * 0.022, 0.05, 0.0)
 	(_bones["Head"] as Node3D).rotation = Vector3(-breath * 0.018, -0.05, 0.0)
 
