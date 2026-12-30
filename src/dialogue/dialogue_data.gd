@@ -1,86 +1,173 @@
 class_name DialogueData
 extends Resource
-## Recurso modular de diálogo con soporte de nodos lineales y elecciones ramificadas.
+## Recurso modular de diálogo ramificado en español para el Capítulo 1: «El Juramento de Piedralta».
 
-@export var speaker_name: String = "Bram"
-@export var speaker_title: String = "Guarda del Cruce de Umbría"
+@export var speaker_name: String = "Torin"
+@export var speaker_title: String = "Herrero de Piedralta"
 ## Cada nodo: { "text": String, "next": int (-1 cierra), "choices": Array[Dictionary] }
-## Cada elección: { "label": String, "next": int }
 @export var nodes: Array[Dictionary] = []
 
 
-static func create_bram_dialogue(already_met: bool) -> DialogueData:
+static func create_torin_dialogue(step: int) -> DialogueData:
 	var data := DialogueData.new()
-	data.speaker_name = "Bram"
-	data.speaker_title = "Guarda del Cruce de Umbría"
+	data.speaker_name = "Torin"
+	data.speaker_title = "Herrero de Piedralta"
 
-	if already_met:
+	match step:
+		QuestManager.Step.TALK_TORIN:
+			data.nodes = [
+				{
+					"text": "Kaelen, al fin despiertas. Anoche se apagó el Brasero del Juramento y el aire del bosque huele a ceniza y azufre.",
+					"next": 1,
+					"choices": [],
+				},
+				{
+					"text": "Una bestia llamada Fenrok ha descendido por el sendero del este. Antes de salir a enfrentarla, escucha lo que dejó escrito Alden en la Estela de los Veladores.",
+					"next": -1,
+					"choices": [
+						{"label": "1. ¿Dónde está la Estela?", "next": 2},
+						{"label": "2. ¿Qué es el Brasero del Juramento?", "next": 3},
+						{"label": "3. Iré de inmediato.", "next": -1},
+					],
+				},
+				{
+					"text": "Junto al muro bajo de piedra, saliendo de la plaza hacia el cruce. Toca sus runas: tu sangre siempre ha sabido despertar lo que guarda.",
+					"next": -1,
+					"choices": [],
+				},
+				{
+					"text": "Durante generaciones mantuvo lejos las sombras del Bosque Sombrío. Si se apagó anoche, no es casualidad: algo está rompiendo la calma del valle.",
+					"next": 2,
+					"choices": [],
+				},
+			]
+		QuestManager.Step.INSPECT_STELE:
+			data.nodes = [
+				{
+					"text": "La Estela está justo al este de la plaza, frente al muro bajo de piedra. Examínala antes de cruzar al bosque.",
+					"next": -1,
+					"choices": [],
+				},
+			]
+		QuestManager.Step.DEFEAT_FENROK:
+			data.nodes = [
+				{
+					"text": "Siento el calor de la Estela en tu espada... Has despertado el Tajo de Ceniza. Ve al este del cruce y acaba con Fenrok antes de que entre en Piedralta.",
+					"next": -1,
+					"choices": [
+						{"label": "1. ¿Algún consejo para el combate?", "next": 1},
+						{"label": "2. Volveré cuando caiga.", "next": -1},
+					],
+				},
+				{
+					"text": "Aléjate cuando brille su placa al atacar, esquiva hacia un lado y responde con un golpe doble o tu Tajo de Ceniza a distancia.",
+					"next": -1,
+					"choices": [],
+				},
+			]
+		QuestManager.Step.RETURN_TORIN:
+			data.nodes = [
+				{
+					"text": "¡Lo conseguiste, Kaelen! Desde aquí escuché el último aullido de Fenrok. Piedralta puede respirar tranquila esta noche.",
+					"next": 1,
+					"choices": [],
+				},
+				{
+					"text": "Forjé esta Armadura de Centinela para quien demostrara ser digno del juramento. Llévala con orgullo: el verdadero peligro apenas comienza más allá del cruce.",
+					"next": -1,
+					"choices": [
+						{"label": "1. Aceptar la Armadura de Centinela.", "next": -1},
+					],
+				},
+			]
+		_:
+			data.nodes = [
+				{
+					"text": "Esa armadura te sienta como si hubiera nacido para ti, hijo. El camino más allá del Cruce de Sombras espera cuando estés listo.",
+					"next": -1,
+					"choices": [
+						{"label": "1. Seguiré vigilando el valle.", "next": -1},
+					],
+				},
+			]
+
+	return data
+
+
+static func create_sira_dialogue(step: int) -> DialogueData:
+	var data := DialogueData.new()
+	data.speaker_name = "Sira"
+	data.speaker_title = "Vigía de Piedralta"
+
+	if step >= QuestManager.Step.RETURN_TORIN:
 		data.nodes = [
 			{
-				"text": "Sigues en pie, forastero. El ocaso no perdona en este cruce. ¿Qué necesitas saber?",
+				"text": "El sendero del este vuelve a estar en silencio. Nunca pensé ver caer a una bestia así con una sola espada... Habla con Torin en la plaza, lleva días preparando algo para ti.",
+				"next": -1,
+				"choices": [],
+			},
+		]
+	elif step == QuestManager.Step.DEFEAT_FENROK:
+		data.nodes = [
+			{
+				"text": "Vaya fulgor llevas ahora en la hoja... Fenrok ronda justo tras este poste, entre los robles del Bosque Sombrío. Que el acero te acompañe, Kaelen.",
 				"next": -1,
 				"choices": [
-					{"label": "1. ¿Qué acecha en el Bosque Sombrío?", "next": 1},
-					{"label": "2. Háblame de la Aldea de Umbría.", "next": 2},
-					{"label": "3. Nada más, seguiré alerta.", "next": -1},
+					{"label": "1. ¿Qué has visto en el bosque?", "next": 1},
+					{"label": "2. Despejaré el camino.", "next": -1},
 				],
 			},
 			{
-				"text": "Un lobo demoníaco llamado Fenrok ronda entre los robles al este del cruce. Tiene grietas de fuego en el lomo... Nadie se atreve a seguir el sendero solo.",
-				"next": 3,
-				"choices": [],
-			},
-			{
-				"text": "Aldea de Umbría resiste tras el muro bajo. Las familias trancan las puertas al caer el sol y solo nos queda este empedrado para vigilar el camino.",
-				"next": 3,
-				"choices": [],
-			},
-			{
-				"text": "Mantén la espada a mano y no te confíes con la niebla. Si necesitas refugio, el farol de la plaza sigue encendido.",
+				"text": "Grietas de fuego bajo el pelaje y una embestida veloz. Cuando se detenga en seco, ¡prepárate para esquivar!",
 				"next": -1,
-				"choices": [
-					{"label": "1. Preguntar por otro asunto.", "next": 0},
-					{"label": "2. Gracias, Bram.", "next": -1},
-				],
+				"choices": [],
 			},
 		]
 	else:
 		data.nodes = [
 			{
-				"text": "Alto ahí, viajero... Ah, perdona mi recelo. Llevas acero digno de un caballero, y en este cruce hace días que no llegan buenas noticias.",
+				"text": "No cruces más allá del poste todavía, Kaelen. Una bestia de fuego merodea entre los robles al este. Ve a ver a Torin y examina la Estela antes de enfrentarla.",
+				"next": -1,
+				"choices": [
+					{"label": "1. ¿Qué tal está el camino al oeste?", "next": 1},
+					{"label": "2. Entendido, Sira.", "next": -1},
+				],
+			},
+			{
+				"text": "Piedralta sigue en pie, aunque todos trancaron las puertas al caer el sol. Mantén encendida la esperanza.",
+				"next": -1,
+				"choices": [],
+			},
+		]
+
+	return data
+
+
+static func create_stele_dialogue(already_inspected: bool) -> DialogueData:
+	var data := DialogueData.new()
+	data.speaker_name = "Estela de los Veladores"
+	data.speaker_title = "Inscripción de Alden"
+
+	if already_inspected:
+		data.nodes = [
+			{
+				"text": "Las runas arden con calma bajo tu mano. El arte «Tajo de Ceniza» sigue despierto en tu espada.",
+				"next": -1,
+				"choices": [],
+			},
+		]
+	else:
+		data.nodes = [
+			{
+				"text": "«Cuando el Brasero de Piedralta se apague, no huyas de la grieta: corta primero la sombra que la anuncia.» — Juramento de Alden.",
 				"next": 1,
 				"choices": [],
 			},
 			{
-				"text": "Soy Bram, guarda del camino. El anochecer cae rápido sobre Umbría y el bosque ha vuelto a murmurar. ¿Qué te trae por aquí?",
+				"text": "Al rozar la piedra, una brasa dorada recorre tu espada. Has despertado el arte «Tajo de Ceniza» (botón Tajo o [R]/[Clic der]).",
 				"next": -1,
 				"choices": [
-					{"label": "1. ¿Qué ocurre en el Bosque Sombrío?", "next": 2},
-					{"label": "2. ¿Es segura la Aldea de Umbría?", "next": 3},
-					{"label": "3. Solo estoy de paso.", "next": 4},
-				],
-			},
-			{
-				"text": "Una bestia demoníaca con grietas de fuego ronda entre los robles al este del cruce. Lo llaman Fenrok... Alza el escudo antes de que salte.",
-				"next": 5,
-				"choices": [],
-			},
-			{
-				"text": "De momento sí. Levantamos el muro de piedra y encendimos los faroles de la plaza, pero el miedo pesa más que el hierro cuando cae la niebla.",
-				"next": 5,
-				"choices": [],
-			},
-			{
-				"text": "Nadie pasa de largo por Umbría sin que la noche le ponga a prueba. Si decides quedarte, hallarás un respiro junto a la fuente.",
-				"next": -1,
-				"choices": [],
-			},
-			{
-				"text": "Si te adentras hacia el bosque, protege tu flanco izquierdo y aprovecha la calzada para maniobrar. ¿Deseas preguntar algo más?",
-				"next": -1,
-				"choices": [
-					{"label": "1. Volver a las preguntas.", "next": 1},
-					{"label": "2. Iré con cuidado, Bram.", "next": -1},
+					{"label": "1. Empuñar la espada con fuerza.", "next": -1},
 				],
 			},
 		]

@@ -48,6 +48,7 @@ var _flash_mat: StandardMaterial3D = null
 
 
 func _ready() -> void:
+	add_to_group("enemies")
 	if not terrain_path.is_empty():
 		_terrain = get_node_or_null(terrain_path) as TerrainController
 	if _terrain != null:
@@ -177,6 +178,7 @@ func _on_died() -> void:
 	velocity = Vector3.ZERO
 	_play_anim("Death", true)
 	AudioManager.play_sfx("wolf_death", -1.5, 0.05)
+	QuestManager.on_fenrok_defeated()
 	boss_status_changed.emit("%s · Derrotado" % enemy_name, 0.0, health.max_hp, true)
 	_refresh_nameplate()
 

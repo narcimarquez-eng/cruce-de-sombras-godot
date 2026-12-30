@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://src/ui/debug_overlay.gd" id="1_debug"]
 [ext_resource type="Script" path="res://src/ui/virtual_joystick.gd" id="2_joy"]
@@ -64,21 +64,37 @@ corner_radius_top_right = 48
 corner_radius_bottom_right = 48
 corner_radius_bottom_left = 48
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shield"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jump"]
 content_margin_left = 6.0
 content_margin_top = 6.0
 content_margin_right = 6.0
 content_margin_bottom = 6.0
-bg_color = Color(0.14, 0.20, 0.28, 0.84)
+bg_color = Color(0.14, 0.22, 0.30, 0.84)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.76, 0.82, 0.90, 0.92)
+border_color = Color(0.70, 0.82, 0.94, 0.92)
 corner_radius_top_left = 40
 corner_radius_top_right = 40
 corner_radius_bottom_right = 40
 corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skill"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.36, 0.24, 0.07, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.80, 0.34, 0.98)
+corner_radius_top_left = 42
+corner_radius_top_right = 42
+corner_radius_bottom_right = 42
+corner_radius_bottom_left = 42
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_interact"]
 content_margin_left = 14.0
@@ -166,7 +182,7 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.90, 0.82, 1)
 theme_override_font_sizes/font_size = 13
-text = "CRUCE DE SOMBRAS · v1.0 Vertical Slice"
+text = "CRUCE DE SOMBRAS · Cap. I: Piedralta"
 
 [node name="Spacer" type="Control" parent="RootMargin/TopRow"]
 layout_mode = 2
@@ -215,6 +231,40 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
+
+[node name="QuestPanel" type="PanelContainer" parent="RootMargin/TouchControls"]
+layout_mode = 1
+offset_left = 0.0
+offset_top = 52.0
+offset_right = 356.0
+offset_bottom = 108.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="QuestMargin" type="MarginContainer" parent="RootMargin/TouchControls/QuestPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/TouchControls/QuestPanel/QuestMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="QuestTitle" type="Label" parent="RootMargin/TouchControls/QuestPanel/QuestMargin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.80, 0.42, 1)
+theme_override_font_sizes/font_size = 13
+text = "Cap. I · El Juramento de Piedralta"
+
+[node name="QuestObjective" type="Label" parent="RootMargin/TouchControls/QuestPanel/QuestMargin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 12
+text = "Habla con Torin junto a la fuente de Piedralta"
 
 [node name="BossBarPanel" type="PanelContainer" parent="RootMargin/TouchControls"]
 visible = false
@@ -266,10 +316,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -180.0
+offset_left = -220.0
 offset_top = 152.0
-offset_right = 180.0
-offset_bottom = 182.0
+offset_right = 220.0
+offset_bottom = 184.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.90, 0.62, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.03, 0.95)
@@ -310,8 +360,8 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
-max_value = 120.0
-value = 120.0
+max_value = 110.0
+value = 110.0
 show_percentage = false
 
 [node name="HPLabel" type="Label" parent="RootMargin/TouchControls/PlayerBars/Margin/VBox/HPBar"]
@@ -325,7 +375,7 @@ theme_override_colors/font_color = Color(0.98, 0.96, 0.92, 1)
 theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.03, 0.9)
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 11
-text = "PV 120/120"
+text = "PV 110/110"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -373,10 +423,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -356.0
-offset_top = -94.0
-offset_right = -226.0
-offset_bottom = -34.0
+offset_left = -348.0
+offset_top = -76.0
+offset_right = -216.0
+offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
@@ -393,10 +443,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -114.0
-offset_top = -114.0
-offset_right = -18.0
-offset_bottom = -18.0
+offset_left = -106.0
+offset_top = -106.0
+offset_right = -8.0
+offset_bottom = -8.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 0.94, 0.80, 1)
@@ -406,25 +456,48 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_attack")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_attack")
 text = "Atacar"
 
-[node name="ShieldButton" type="Button" parent="RootMargin/TouchControls"]
+[node name="JumpButton" type="Button" parent="RootMargin/TouchControls"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -210.0
-offset_top = -98.0
-offset_right = -130.0
-offset_bottom = -18.0
+offset_left = -200.0
+offset_top = -86.0
+offset_right = -122.0
+offset_bottom = -8.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
 theme_override_font_sizes/font_size = 13
-theme_override_styles/normal = SubResource("StyleBoxFlat_shield")
-theme_override_styles/hover = SubResource("StyleBoxFlat_shield")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_shield")
-text = "Escudo"
+theme_override_styles/normal = SubResource("StyleBoxFlat_jump")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jump")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jump")
+text = "Saltar"
+
+[node name="SkillButton" type="Button" parent="RootMargin/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -192.0
+offset_top = -180.0
+offset_right = -110.0
+offset_bottom = -98.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.95, 0.88, 0.72, 0.90)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_skill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_skill")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_skill")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_skill")
+text = "Tajo
+(Bloq.)"
 
 [node name="DodgeButton" type="Button" parent="RootMargin/TouchControls"]
 layout_mode = 1
@@ -433,10 +506,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -196.0
-offset_top = -186.0
-offset_right = -120.0
-offset_bottom = -110.0
+offset_left = -94.0
+offset_top = -196.0
+offset_right = -18.0
+offset_bottom = -120.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.98, 0.90, 0.74, 1)
@@ -453,10 +526,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -104.0
-offset_top = -202.0
-offset_right = -30.0
-offset_bottom = -128.0
+offset_left = -92.0
+offset_top = -280.0
+offset_right = -22.0
+offset_bottom = -210.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
@@ -490,7 +563,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-text = "Aldea"
+text = "Piedralta"
 
 [node name="BtnForest" type="Button" parent="RootMargin/BottomBar"]
 custom_minimum_size = Vector2(108, 46)

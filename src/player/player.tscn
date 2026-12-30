@@ -1,22 +1,22 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://src/player/player_controller.gd" id="1_ctrl"]
-[ext_resource type="Script" path="res://src/entities/common/armaduras_character.gd" id="2_arm"]
+[ext_resource type="Script" path="res://src/player/hero_animator.gd" id="2_anim"]
 [ext_resource type="Script" path="res://src/player/camera_rig.gd" id="3_cam"]
 [ext_resource type="Script" path="res://src/combat/health_component.gd" id="4_hp"]
 [ext_resource type="Script" path="res://src/combat/hurtbox_3d.gd" id="5_hurt"]
 [ext_resource type="Script" path="res://src/combat/hitbox_3d.gd" id="6_hit"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
-radius = 0.38
-height = 1.88
+radius = 0.36
+height = 1.78
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player_hurt"]
 radius = 0.48
-height = 1.88
+height = 1.82
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_sword"]
-radius = 1.15
+radius = 1.32
 
 [node name="Player" type="CharacterBody3D" groups=["player"]]
 collision_layer = 4
@@ -26,12 +26,15 @@ floor_snap_length = 0.35
 script = ExtResource("1_ctrl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0)
 shape = SubResource("CapsuleShape3D_player")
+
+[node name="HeroAnimator" type="Node" parent="."]
+script = ExtResource("2_anim")
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("4_hp")
-max_hp = 120.0
+max_hp = 110.0
 
 [node name="Hurtbox3D" type="Area3D" parent="."]
 collision_layer = 64
@@ -41,29 +44,29 @@ owner_team = "player"
 health_component_path = NodePath("../HealthComponent")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, 0)
 shape = SubResource("CapsuleShape3D_player_hurt")
 
 [node name="Visuals" type="Node3D" parent="."]
 
-[node name="ArmadurasCharacter" type="Node3D" parent="Visuals"]
-script = ExtResource("2_arm")
+[node name="ModelRoot" type="Node3D" parent="Visuals"]
+transform = Transform3D(-0.92, 0, 0, 0, 0.92, 0, 0, 0, -0.92, 0, 0, 0)
 
 [node name="SwordHitbox" type="Area3D" parent="Visuals"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -1.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -1.25)
 collision_layer = 32
 collision_mask = 64
 monitoring = false
 monitorable = false
 script = ExtResource("6_hit")
-damage = 28.0
+damage = 18.0
 owner_team = "player"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/SwordHitbox"]
 shape = SubResource("SphereShape3D_sword")
 
 [node name="CameraRig" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0)
 script = ExtResource("3_cam")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]

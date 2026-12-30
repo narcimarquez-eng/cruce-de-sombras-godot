@@ -47,7 +47,7 @@ func _place_lanterns() -> void:
 	# 4 faroles de poste + 1 colgante en CrossroadsSignpost = 5 faroles totales (seguro en móvil)
 	var positions: Array[Vector2] = [
 		Vector2(-12.5, -3.6),
-		Vector2(-21.5, 6.2),
+		Vector2(-18.2, 4.8),
 		Vector2(-29.5, -2.2),
 		Vector2(11.5, 4.0),
 	]

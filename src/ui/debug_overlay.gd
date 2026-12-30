@@ -1,15 +1,18 @@
 extends CanvasLayer
-## HUD híbrido (v1.0 Vertical Slice): modo Jugador 3ª persona (joystick, Atacar, Escudo,
-## Esquiva, Correr, Hablar, barras numéricas PV/RES, barra de Fenrok, diálogo y Audio ON/OFF)
+## HUD híbrido (v1.1 Cap. I: El Juramento de Piedralta):
+## Modo Jugador 3ª persona (panel de misión, joystick, Atacar, Saltar, Tajo de Ceniza,
+## Esquiva, Correr, Hablar/Examinar, barras numéricas PV/RES, barra de Fenrok, diálogo y Audio)
 ## y modo Mapa de inspección.
 
 @export var player_path: NodePath
 @export var enemy_path: NodePath
+@export var torin_path: NodePath
 @export var preview_camera_path: NodePath
 @export var terrain_path: NodePath
 
 var _player: PlayerController = null
 var _enemy: Node = null
+var _torin: Node3D = null
 var _preview_camera: SlicePreviewCamera = null
 var _terrain: TerrainController = null
 var _active_npc: Node3D = null
@@ -26,6 +29,9 @@ var _feedback_timer: float = 0.0
 @onready var toggle_info_button: Button = $RootMargin/TopRow/RightControls/ToggleInfoButton
 @onready var bottom_views: HBoxContainer = $RootMargin/BottomBar
 @onready var touch_controls: Control = $RootMargin/TouchControls
+@onready var quest_panel: PanelContainer = $RootMargin/TouchControls/QuestPanel
+@onready var quest_title_label: Label = $RootMargin/TouchControls/QuestPanel/QuestMargin/VBox/QuestTitle
+@onready var quest_objective_label: Label = $RootMargin/TouchControls/QuestPanel/QuestMargin/VBox/QuestObjective
 @onready var boss_bar_panel: PanelContainer = $RootMargin/TouchControls/BossBarPanel
 @onready var boss_name_label: Label = $RootMargin/TouchControls/BossBarPanel/BossMargin/VBox/BossNameLabel
 @onready var boss_hp_bar: ProgressBar = $RootMargin/TouchControls/BossBarPanel/BossMargin/VBox/BossHPBar
@@ -37,7 +43,8 @@ var _feedback_timer: float = 0.0
 @onready var joystick: VirtualJoystick = $RootMargin/TouchControls/VirtualJoystick
 @onready var interact_button: Button = $RootMargin/TouchControls/InteractButton
 @onready var attack_button: Button = $RootMargin/TouchControls/AttackButton
-@onready var shield_button: Button = $RootMargin/TouchControls/ShieldButton
+@onready var jump_button: Button = $RootMargin/TouchControls/JumpButton
+@onready var skill_button: Button = $RootMargin/TouchControls/SkillButton
 @onready var dodge_button: Button = $RootMargin/TouchControls/DodgeButton
 @onready var sprint_button: Button = $RootMargin/TouchControls/SprintButton
 @onready var dialogue_box: DialogueBox = $RootMargin/DialogueBox
@@ -48,6 +55,8 @@ func _ready() -> void:
 		_player = get_node_or_null(player_path) as PlayerController
 	if not enemy_path.is_empty():
 		_enemy = get_node_or_null(enemy_path)
+	if not torin_path.is_empty():
+		_torin = get_node_or_null(torin_path) as Node3D
 	if not preview_camera_path.is_empty():
 		_preview_camera = get_node_or_null(preview_camera_path) as SlicePreviewCamera
 	if not terrain_path.is_empty():
@@ -56,6 +65,11 @@ func _ready() -> void:
 	GameManager.debug_toggled.connect(_on_debug_toggled)
 	RenderProfile.preset_applied.connect(_on_preset_applied)
 	AudioManager.mute_changed.connect(_on_mute_changed)
+
+	QuestManager.quest_changed.connect(_on_quest_changed)
+	QuestManager.skill_awakened.connect(_on_skill_awakened)
+	QuestManager.armor_granted.connect(_on_armor_granted)
+	_on_quest_changed(QuestManager.CHAPTER_TITLE, QuestManager.get_objective_text(), QuestManager.current_step)
 
 	_connect_view_button("RootMargin/BottomBar/BtnCrossroads", "crossroads")
 	_connect_view_button("RootMargin/BottomBar/BtnVillage", "village_road")
@@ -101,14 +115,15 @@ func _ready() -> void:
 			if _player != null:
 				_player.request_attack()
 		)
-	if shield_button != null:
-		shield_button.button_down.connect(func() -> void:
+	if jump_button != null:
+		jump_button.pressed.connect(func() -> void:
 			if _player != null:
-				_player.set_blocking(true)
+				_player.request_jump()
 		)
-		shield_button.button_up.connect(func() -> void:
+	if skill_button != null:
+		skill_button.pressed.connect(func() -> void:
 			if _player != null:
-				_player.set_blocking(false)
+				_player.request_skill()
 		)
 	if dodge_button != null:
 		dodge_button.pressed.connect(func() -> void:
@@ -128,7 +143,9 @@ func _ready() -> void:
 		_player.interactable_changed.connect(_on_interactable_changed)
 		_player.interact_requested.connect(_on_interact_requested)
 		_player.stats_changed.connect(_on_player_stats_changed)
+		_player.skill_state_changed.connect(_on_skill_state_changed)
 		_player.combat_feedback.connect(_on_combat_feedback)
+		_on_skill_state_changed(_player.skill_unlocked, 0.0, _player.skill_cooldown_max)
 
 	if _enemy != null and _enemy.has_signal("boss_status_changed"):
 		_enemy.connect("boss_status_changed", _on_boss_status_changed)
@@ -140,6 +157,45 @@ func _ready() -> void:
 	_on_mute_changed(AudioManager.is_muted())
 	_on_debug_toggled(GameManager.debug_overlay_enabled)
 	_set_player_mode(true)
+
+
+func _on_quest_changed(chapter_title: String, objective_text: String, _step: int) -> void:
+	if quest_title_label != null:
+		quest_title_label.text = chapter_title
+	if quest_objective_label != null:
+		quest_objective_label.text = objective_text
+
+
+func _on_skill_awakened(skill_name: String) -> void:
+	if _player != null:
+		_player.unlock_skill()
+	_on_combat_feedback("¡Arte despertada: %s!" % skill_name)
+
+
+func _on_armor_granted() -> void:
+	if _player != null:
+		_player.equip_hero_model("res://assets/models/characters/heroes/centinela.glb", true)
+		_player.play_victory()
+	if _torin != null and _torin.has_method("play_celebrate"):
+		_torin.call("play_celebrate")
+	_on_combat_feedback("¡Armadura de Centinela equipada!")
+
+
+func _on_skill_state_changed(unlocked: bool, cooldown: float, _max_cooldown: float) -> void:
+	if skill_button == null:
+		return
+	if not unlocked:
+		skill_button.text = "Tajo\n(Bloq.)"
+		skill_button.disabled = true
+		skill_button.modulate = Color(0.65, 0.62, 0.56, 0.62)
+	elif cooldown > 0.05:
+		skill_button.text = "Tajo\n%ds" % int(ceil(cooldown))
+		skill_button.disabled = true
+		skill_button.modulate = Color(0.78, 0.72, 0.60, 0.78)
+	else:
+		skill_button.text = "Tajo"
+		skill_button.disabled = false
+		skill_button.modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 
 func _on_mute_changed(muted: bool) -> void:
@@ -174,7 +230,7 @@ func _on_combat_feedback(text: String) -> void:
 		return
 	combat_feedback_label.text = text
 	combat_feedback_label.visible = true
-	_feedback_timer = 1.35
+	_feedback_timer = 1.65
 
 
 func _on_interactable_changed(target: Node3D) -> void:
@@ -243,6 +299,10 @@ func _connect_view_button(node_path: String, view_id: String) -> void:
 
 func _on_debug_toggled(enabled: bool) -> void:
 	telemetry_panel.visible = enabled
+	if quest_panel != null:
+		var top_y := 100.0 if enabled else 8.0
+		quest_panel.offset_top = top_y
+		quest_panel.offset_bottom = top_y + 56.0
 
 
 func _on_preset_applied(_preset: int, label: String) -> void:
@@ -282,16 +342,16 @@ func _process(delta: float) -> void:
 			var normal := _terrain.get_normal_at(focus.x, focus.z)
 			surface_name = SurfaceRegistry.get_surface_name(SurfaceRegistry.get_surface_at(focus.x, focus.z, normal.y))
 
-	var hint := "WASD/Joy · Clic/[F] Atacar · Der/[Q] Escudo · Espacio Esquiva"
+	var hint := "WASD · Clic/[F] Atacar · Der/[R] Tajo · Espacio Saltar · [C] Esquiva · [E] Hablar"
 	if not _player_mode:
 		hint = "Táctil: 1 dedo orbita · 2 dedos zoom/paneo"
 	elif dialogue_box != null and dialogue_box.is_open():
 		hint = "En diálogo · [E]/Tocar para avanzar · [Esc] cerrar"
 	elif _player != null and _player.nearby_interactable != null:
-		hint = "Cerca de Bram · Pulsa [Hablar] o [E]"
+		hint = "Cerca de %s · Pulsa [E]" % _player.nearby_interactable.name
 
 	telemetry_label.text = (
-		"CRUCE DE SOMBRAS · v1.0 Vertical Slice (Vulkan Mobile)\n"
+		"CRUCE DE SOMBRAS · Cap. I Piedralta (Vulkan Mobile)\n"
 		+ "FPS: %d  |  Draw Calls: %d  |  Tris: %d  |  VRAM: %.1f MB\n"
 		+ "Pos: (%.1f, %.1f) m  |  Cota: %.2f m  |  Suelo: %s\n"
 		+ "%s"

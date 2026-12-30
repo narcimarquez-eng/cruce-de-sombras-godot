@@ -70,6 +70,15 @@ func _ready() -> void:
 		_ambient_player.play()
 
 
+func _exit_tree() -> void:
+	if _ambient_player != null:
+		_ambient_player.stop()
+		_ambient_player.stream = null
+	for p in _pool:
+		p.stop()
+		p.stream = null
+
+
 func is_muted() -> bool:
 	return _muted
 

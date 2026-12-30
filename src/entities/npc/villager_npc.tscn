@@ -1,11 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://src/entities/npc/villager_npc.gd" id="1_npc"]
-[ext_resource type="Script" path="res://src/entities/common/armaduras_character.gd" id="2_arm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
 radius = 0.38
-height = 1.88
+height = 1.84
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
 radius = 3.2
@@ -16,26 +15,10 @@ collision_mask = 3
 script = ExtResource("1_npc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
 shape = SubResource("CapsuleShape3D_npc")
 
 [node name="Visuals" type="Node3D" parent="."]
-
-[node name="ArmadurasCharacter" type="Node3D" parent="Visuals"]
-script = ExtResource("2_arm")
-skin_texture_path = "res://assets/models/characters/armaduras/head/piel_mayor.webp"
-hair_tint = Color(0.24, 0.19, 0.15, 1)
-skin_tint = Color(0.88, 0.70, 0.56, 1)
-armor_set_dir = "res://assets/models/characters/armaduras/aldeano"
-armor_albedo_tint = Color(0.76, 0.72, 0.66, 1)
-disable_armor_emission = true
-include_helmet = false
-include_shield = false
-underlayer_tint = Color(0.2, 0.16, 0.13, 1)
-underlayer_metallic = 0.0
-underlayer_roughness = 0.92
-idle_style = "villager"
-weapon_mount_mode = "staff"
 
 [node name="InteractArea" type="Area3D" parent="."]
 collision_layer = 128
@@ -46,12 +29,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("SphereShape3D_interact")
 
 [node name="Nameplate" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.18, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
 billboard = 2
 alpha_cut = 0
 modulate = Color(0.96, 0.9, 0.76, 0.95)
 outline_modulate = Color(0.06, 0.05, 0.04, 0.88)
-text = "Bram · Guarda de Umbría"
+text = "Torin · Herrero de Piedralta"
 font_size = 28
 outline_size = 8
 pixel_size = 0.0032

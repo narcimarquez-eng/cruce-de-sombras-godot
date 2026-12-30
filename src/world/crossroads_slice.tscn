@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="PackedScene" path="res://src/world/environment_rig.tscn" id="1_env"]
 [ext_resource type="Script" path="res://src/world/terrain/terrain_controller.gd" id="2_terrain"]
@@ -8,8 +8,9 @@
 [ext_resource type="PackedScene" path="res://src/player/player.tscn" id="6_player"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/villager_npc.tscn" id="7_npc"]
 [ext_resource type="PackedScene" path="res://src/entities/enemy/demon_enemy.tscn" id="8_enemy"]
-[ext_resource type="Script" path="res://src/world/slice_preview_camera.gd" id="9_cam"]
-[ext_resource type="PackedScene" path="res://src/ui/slice_inspector_hud.tscn" id="10_hud"]
+[ext_resource type="Script" path="res://src/world/props/veladores_stele.gd" id="9_stele"]
+[ext_resource type="Script" path="res://src/world/slice_preview_camera.gd" id="10_cam"]
+[ext_resource type="PackedScene" path="res://src/ui/slice_inspector_hud.tscn" id="11_hud"]
 
 [node name="CrossroadsSlice" type="Node3D"]
 
@@ -34,11 +35,32 @@ terrain_path = NodePath("../../Terrain")
 macro_village_path = NodePath("../MacroVillage")
 
 [node name="Player" parent="." instance=ExtResource("6_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.5, 4.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 2.5, 4.5)
 terrain_path = NodePath("../Terrain")
 
-[node name="VillagerNPC" parent="." instance=ExtResource("7_npc")]
+[node name="TorinNPC" parent="." instance=ExtResource("7_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.0, 2.5, -1.8)
+terrain_path = NodePath("../Terrain")
+npc_id = "torin"
+npc_name = "Torin"
+npc_role = "Herrero de Piedralta"
+model_scene_path = "res://assets/models/characters/npcs/torin.glb"
+model_scale = 1.0
+look_at_default = Vector3(-23.5, 0, 4.5)
+
+[node name="SiraNPC" parent="." instance=ExtResource("7_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 2.5, 1.4)
+terrain_path = NodePath("../Terrain")
+npc_id = "sira"
+npc_name = "Sira"
+npc_role = "Vigía de Piedralta"
+model_scene_path = "res://assets/models/characters/npcs/sira.glb"
+model_scale = 0.96
+look_at_default = Vector3(-4.0, 0, 3.0)
+
+[node name="VeladoresStele" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 2.5, -6.5)
+script = ExtResource("9_stele")
 terrain_path = NodePath("../Terrain")
 
 [node name="DemonEnemy" parent="." instance=ExtResource("8_enemy")]
@@ -46,7 +68,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2.5, -1.5)
 terrain_path = NodePath("../Terrain")
 
 [node name="SlicePreviewCamera" type="Node3D" parent="."]
-script = ExtResource("9_cam")
+script = ExtResource("10_cam")
 terrain_path = NodePath("../Terrain")
 
 [node name="Camera3D" type="Camera3D" parent="SlicePreviewCamera"]
@@ -55,8 +77,9 @@ fov = 60.0
 near = 0.15
 far = 350.0
 
-[node name="SliceInspectorHUD" parent="." instance=ExtResource("10_hud")]
+[node name="SliceInspectorHUD" parent="." instance=ExtResource("11_hud")]
 player_path = NodePath("../Player")
 enemy_path = NodePath("../DemonEnemy")
+torin_path = NodePath("../TorinNPC")
 preview_camera_path = NodePath("../SlicePreviewCamera")
 terrain_path = NodePath("../Terrain")

@@ -50,8 +50,8 @@ func _build_signpost() -> void:
 	cap.position = Vector3(0.0, 3.26, 0.0)
 	add_child(cap)
 
-	# Tablón oeste (-X): Aldea de Umbría
-	_add_sign_plank("Aldea de Umbría", -1.0, 2.38, -0.10, wood_mat)
+	# Tablón oeste (-X): Piedralta
+	_add_sign_plank("Piedralta", -1.0, 2.38, -0.10, wood_mat)
 	# Tablón este (+X): Bosque Sombrío
 	_add_sign_plank("Bosque Sombrío", 1.0, 2.04, 0.12, wood_mat)
 
