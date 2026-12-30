@@ -1,18 +1,21 @@
 extends CanvasLayer
-## HUD híbrido (Hito 3): modo Jugador 3ª persona (joystick táctil, correr y esquiva)
-## y modo Inspección (vistas rápidas), con telemetría Vulkan Mobile en vivo.
+## HUD híbrido (Hito 5): modo Jugador 3ª persona (joystick, Atacar, Escudo, Esquiva, Correr,
+## Hablar, barras de Vida/Resistencia, barra de jefe Fenrok y diálogo) y modo Mapa.
 
 @export var player_path: NodePath
+@export var enemy_path: NodePath
 @export var preview_camera_path: NodePath
 @export var terrain_path: NodePath
 
 var _player: PlayerController = null
+var _enemy: Node = null
 var _preview_camera: SlicePreviewCamera = null
 var _terrain: TerrainController = null
 var _active_npc: Node3D = null
 var _player_mode: bool = true
 var _sprint_locked: bool = false
 var _update_accum: float = 0.0
+var _feedback_timer: float = 0.0
 
 @onready var telemetry_panel: PanelContainer = $RootMargin/TopRow/TelemetryPanel
 @onready var telemetry_label: Label = $RootMargin/TopRow/TelemetryPanel/TelemetryMargin/TelemetryLabel
@@ -21,16 +24,26 @@ var _update_accum: float = 0.0
 @onready var toggle_info_button: Button = $RootMargin/TopRow/RightControls/ToggleInfoButton
 @onready var bottom_views: HBoxContainer = $RootMargin/BottomBar
 @onready var touch_controls: Control = $RootMargin/TouchControls
+@onready var boss_bar_panel: PanelContainer = $RootMargin/TouchControls/BossBarPanel
+@onready var boss_name_label: Label = $RootMargin/TouchControls/BossBarPanel/BossMargin/VBox/BossNameLabel
+@onready var boss_hp_bar: ProgressBar = $RootMargin/TouchControls/BossBarPanel/BossMargin/VBox/BossHPBar
+@onready var combat_feedback_label: Label = $RootMargin/TouchControls/CombatFeedback
+@onready var hp_bar: ProgressBar = $RootMargin/TouchControls/PlayerBars/Margin/VBox/HPBar
+@onready var stamina_bar: ProgressBar = $RootMargin/TouchControls/PlayerBars/Margin/VBox/StaminaBar
 @onready var joystick: VirtualJoystick = $RootMargin/TouchControls/VirtualJoystick
 @onready var interact_button: Button = $RootMargin/TouchControls/InteractButton
-@onready var dodge_button: Button = $RootMargin/TouchControls/ActionButtons/DodgeButton
-@onready var sprint_button: Button = $RootMargin/TouchControls/ActionButtons/SprintButton
+@onready var attack_button: Button = $RootMargin/TouchControls/AttackButton
+@onready var shield_button: Button = $RootMargin/TouchControls/ShieldButton
+@onready var dodge_button: Button = $RootMargin/TouchControls/DodgeButton
+@onready var sprint_button: Button = $RootMargin/TouchControls/SprintButton
 @onready var dialogue_box: DialogueBox = $RootMargin/DialogueBox
 
 
 func _ready() -> void:
 	if not player_path.is_empty():
 		_player = get_node_or_null(player_path) as PlayerController
+	if not enemy_path.is_empty():
+		_enemy = get_node_or_null(enemy_path)
 	if not preview_camera_path.is_empty():
 		_preview_camera = get_node_or_null(preview_camera_path) as SlicePreviewCamera
 	if not terrain_path.is_empty():
@@ -63,6 +76,20 @@ func _ready() -> void:
 			if _player != null:
 				_player.request_interact()
 		)
+	if attack_button != null:
+		attack_button.pressed.connect(func() -> void:
+			if _player != null:
+				_player.request_attack()
+		)
+	if shield_button != null:
+		shield_button.button_down.connect(func() -> void:
+			if _player != null:
+				_player.set_blocking(true)
+		)
+		shield_button.button_up.connect(func() -> void:
+			if _player != null:
+				_player.set_blocking(false)
+		)
 	if dodge_button != null:
 		dodge_button.pressed.connect(func() -> void:
 			if _player != null:
@@ -71,7 +98,7 @@ func _ready() -> void:
 	if sprint_button != null:
 		sprint_button.pressed.connect(func() -> void:
 			_sprint_locked = not _sprint_locked
-			sprint_button.text = "Correr: ON" if _sprint_locked else "Correr"
+			sprint_button.text = "Correr\nON" if _sprint_locked else "Correr"
 			if _player != null:
 				_player.set_virtual_sprint(_sprint_locked)
 		)
@@ -79,6 +106,11 @@ func _ready() -> void:
 	if _player != null:
 		_player.interactable_changed.connect(_on_interactable_changed)
 		_player.interact_requested.connect(_on_interact_requested)
+		_player.stats_changed.connect(_on_player_stats_changed)
+		_player.combat_feedback.connect(_on_combat_feedback)
+
+	if _enemy != null and _enemy.has_signal("boss_status_changed"):
+		_enemy.connect("boss_status_changed", _on_boss_status_changed)
 
 	if dialogue_box != null:
 		dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
@@ -86,6 +118,32 @@ func _ready() -> void:
 	_on_preset_applied(RenderProfile.current_preset, RenderProfile.get_preset_label())
 	_on_debug_toggled(GameManager.debug_overlay_enabled)
 	_set_player_mode(true)
+
+
+func _on_player_stats_changed(hp: float, max_hp: float, sta: float, max_sta: float) -> void:
+	if hp_bar != null:
+		hp_bar.max_value = max_hp
+		hp_bar.value = hp
+	if stamina_bar != null:
+		stamina_bar.max_value = max_sta
+		stamina_bar.value = sta
+
+
+func _on_boss_status_changed(ename: String, hp: float, max_hp: float, visible_bar: bool) -> void:
+	if boss_bar_panel == null:
+		return
+	boss_name_label.text = ename
+	boss_hp_bar.max_value = max_hp
+	boss_hp_bar.value = hp
+	boss_bar_panel.visible = visible_bar and _player_mode
+
+
+func _on_combat_feedback(text: String) -> void:
+	if combat_feedback_label == null:
+		return
+	combat_feedback_label.text = text
+	combat_feedback_label.visible = true
+	_feedback_timer = 1.35
 
 
 func _on_interactable_changed(target: Node3D) -> void:
@@ -160,6 +218,11 @@ func _on_preset_applied(_preset: int, label: String) -> void:
 
 
 func _process(delta: float) -> void:
+	if _feedback_timer > 0.0:
+		_feedback_timer -= delta
+		if _feedback_timer <= 0.0 and combat_feedback_label != null:
+			combat_feedback_label.visible = false
+
 	if not telemetry_panel.visible:
 		return
 	_update_accum += delta
@@ -187,7 +250,7 @@ func _process(delta: float) -> void:
 			var normal := _terrain.get_normal_at(focus.x, focus.z)
 			surface_name = SurfaceRegistry.get_surface_name(SurfaceRegistry.get_surface_at(focus.x, focus.z, normal.y))
 
-	var hint := "Joystick izq · Arrastrar der cámara · Esquiva"
+	var hint := "WASD/Joy · Clic/[F] Atacar · Der/[Q] Escudo · Espacio Esquiva"
 	if not _player_mode:
 		hint = "Táctil: 1 dedo orbita · 2 dedos zoom/paneo"
 	elif dialogue_box != null and dialogue_box.is_open():
@@ -196,7 +259,7 @@ func _process(delta: float) -> void:
 		hint = "Cerca de Bram · Pulsa [Hablar] o [E]"
 
 	telemetry_label.text = (
-		"CRUCE DE SOMBRAS · Hito 4 (Vulkan Mobile)\n"
+		"CRUCE DE SOMBRAS · Hito 5 (Vulkan Mobile)\n"
 		+ "FPS: %d  |  Draw Calls: %d  |  Tris: %d  |  VRAM: %.1f MB\n"
 		+ "Pos: (%.1f, %.1f) m  |  Cota: %.2f m  |  Suelo: %s\n"
 		+ "%s"

@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/entities/enemy/demon_enemy.gd" id="1_enemy"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/fenrok/demonio_lobo.glb" id="2_glb"]
+[ext_resource type="Script" path="res://src/combat/health_component.gd" id="3_hp"]
+[ext_resource type="Script" path="res://src/combat/hurtbox_3d.gd" id="4_hurt"]
+[ext_resource type="Script" path="res://src/combat/hitbox_3d.gd" id="5_hit"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.65
+height = 1.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hurt"]
+radius = 1.15
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bite"]
+radius = 0.95
+
+[node name="DemonEnemy" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 15
+floor_max_angle = 0.802851
+floor_snap_length = 0.4
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_hp")
+max_hp = 140.0
+
+[node name="Hurtbox3D" type="Area3D" parent="."]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("4_hurt")
+owner_team = "enemy"
+health_component_path = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("SphereShape3D_hurt")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="ModelRoot" type="Node3D" parent="Visuals"]
+transform = Transform3D(-0.9, 0, 0, 0, 0.9, 0, 0, 0, -0.9, 0, 0, 0)
+
+[node name="DemonModel" parent="Visuals/ModelRoot" instance=ExtResource("2_glb")]
+
+[node name="BiteHitbox" type="Area3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -1.35)
+collision_layer = 32
+collision_mask = 64
+monitoring = false
+monitorable = false
+script = ExtResource("5_hit")
+damage = 18.0
+owner_team = "enemy"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/BiteHitbox"]
+shape = SubResource("SphereShape3D_bite")
+
+[node name="Nameplate" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+billboard = 2
+alpha_cut = 0
+modulate = Color(1, 0.72, 0.46, 0.96)
+outline_modulate = Color(0.06, 0.04, 0.03, 0.9)
+text = "Fenrok · Lobo del Averno"
+font_size = 28
+outline_size = 8
+pixel_size = 0.0034

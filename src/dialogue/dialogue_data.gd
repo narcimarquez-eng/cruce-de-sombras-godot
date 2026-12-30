@@ -26,7 +26,7 @@ static func create_bram_dialogue(already_met: bool) -> DialogueData:
 				],
 			},
 			{
-				"text": "Un merodeador acorazado ronda entre los robles al oeste del poste. Desde que cayeron los faroles del sendero, nadie se atreve a cruzar solo.",
+				"text": "Un lobo demoníaco llamado Fenrok ronda entre los robles al este del cruce. Tiene grietas de fuego en el lomo... Nadie se atreve a seguir el sendero solo.",
 				"next": 3,
 				"choices": [],
 			},
@@ -61,7 +61,7 @@ static func create_bram_dialogue(already_met: bool) -> DialogueData:
 				],
 			},
 			{
-				"text": "Una figura oscura merodea junto al linde de los robles y ataca a los leñadores. Dicen que aún empuña un arma maldita... Ten cuidado si sigues ese sendero.",
+				"text": "Una bestia demoníaca con grietas de fuego ronda entre los robles al este del cruce. Lo llaman Fenrok... Alza el escudo antes de que salte.",
 				"next": 5,
 				"choices": [],
 			},

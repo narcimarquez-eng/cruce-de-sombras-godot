@@ -62,6 +62,11 @@ var _footstep_callback: Callable = Callable()
 var _action_timer: float = 0.0
 var _action_name: String = ""
 var _is_talking: bool = false
+var _attack_timer: float = 0.0
+var _attack_duration: float = 0.42
+var _attack_combo: int = 1
+var _is_blocking: bool = false
+var _hit_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -74,6 +79,20 @@ func set_footstep_callback(cb: Callable) -> void:
 
 func set_talking(active: bool) -> void:
 	_is_talking = active
+
+
+func trigger_attack_pose(combo_step: int = 1, duration: float = 0.42) -> void:
+	_attack_combo = combo_step
+	_attack_duration = maxf(0.18, duration)
+	_attack_timer = _attack_duration
+
+
+func set_blocking(active: bool) -> void:
+	_is_blocking = active
+
+
+func trigger_hit_recoil(duration: float = 0.24) -> void:
+	_hit_timer = maxf(0.1, duration)
 
 
 func trigger_action_pose(action_name: String, duration: float = 0.35) -> void:
@@ -467,8 +486,11 @@ func update_animation(delta: float, speed_ratio: float, is_dodging: bool = false
 
 	if _action_timer > 0.0:
 		_action_timer = maxf(0.0, _action_timer - delta)
+	if _hit_timer > 0.0:
+		_hit_timer = maxf(0.0, _hit_timer - delta)
 
 	if is_dodging:
+		_attack_timer = 0.0
 		var arc := sin(clampf(dodge_progress, 0.0, 1.0) * PI)
 		_hips_pivot.position.y = lerpf(_hips_pivot.position.y, 0.90 - arc * 0.14, clampf(delta * 16.0, 0.0, 1.0))
 		(_bones["Torso"] as Node3D).rotation = Vector3(-0.62 * arc, 0.25 * arc, 0.0)
@@ -480,6 +502,12 @@ func update_animation(delta: float, speed_ratio: float, is_dodging: bool = false
 		(_bones["Shin_R"] as Node3D).rotation = Vector3(0.45 * arc, 0.0, 0.0)
 		return
 
+	if _attack_timer > 0.0:
+		_attack_timer = maxf(0.0, _attack_timer - delta)
+		var p := 1.0 - (_attack_timer / _attack_duration)
+		_apply_attack_pose(p, _attack_combo)
+		return
+
 	if speed_ratio < 0.06:
 		_anim_phase += delta * 1.9
 		_apply_idle_pose(_anim_phase)
@@ -487,6 +515,57 @@ func update_animation(delta: float, speed_ratio: float, is_dodging: bool = false
 		var freq := lerpf(6.5, 11.4, clampf((speed_ratio - 0.15) / 0.85, 0.0, 1.0))
 		_anim_phase += delta * freq
 		_apply_locomotion_pose(_anim_phase, clampf(speed_ratio, 0.0, 1.0))
+
+	if _is_blocking and idle_style == "combat":
+		_apply_block_overlay()
+
+	if _hit_timer > 0.0:
+		var r := _hit_timer / 0.24
+		(_bones["Torso"] as Node3D).rotation.x += 0.26 * r
+		(_bones["Head"] as Node3D).rotation.x += 0.20 * r
+
+
+func _apply_attack_pose(progress: float, combo_step: int) -> void:
+	# Curva rápida: windup (0..0.28), slash (0.28..0.68), recovery (0.68..1.0)
+	var slash_t: float
+	if progress < 0.28:
+		slash_t = -sin((progress / 0.28) * PI * 0.5) * 0.55
+	elif progress < 0.68:
+		var u := (progress - 0.28) / 0.40
+		slash_t = lerpf(-0.55, 1.0, u * u * (3.0 - 2.0 * u))
+	else:
+		var u := (progress - 0.68) / 0.32
+		slash_t = lerpf(1.0, 0.0, u)
+
+	var dir := 1.0 if combo_step == 1 else -1.0
+	_hips_pivot.position.y = 1.11 - absf(slash_t) * 0.03
+	(_bones["Torso"] as Node3D).rotation = Vector3(-0.18 - maxf(0.0, slash_t) * 0.14, -dir * slash_t * 0.52, dir * 0.06)
+	(_bones["Head"] as Node3D).rotation = Vector3(0.14, dir * slash_t * 0.34, 0.0)
+
+	# Brazo derecho ejecuta tajo diagonal firme de espada
+	(_bones["UpperArm_R"] as Node3D).rotation = Vector3(-0.85 - slash_t * 0.42, dir * (-0.55 + slash_t * 1.15), 0.25 + (1.0 - slash_t) * 0.35)
+	(_bones["Forearm_R"] as Node3D).rotation = Vector3(-0.35 - maxf(0.0, slash_t) * 0.25, -dir * 0.25, 0.05)
+
+	# Escudo izquierdo mantiene guardia durante el tajo
+	(_bones["UpperArm_L"] as Node3D).rotation = Vector3(-0.42, 0.38, -0.34)
+	(_bones["Forearm_L"] as Node3D).rotation = Vector3(-0.78, 0.45, 0.0)
+
+	# Piernas firmes en estocada
+	(_bones["Thigh_L"] as Node3D).rotation = Vector3(-0.28, 0.0, 0.04)
+	(_bones["Thigh_R"] as Node3D).rotation = Vector3(0.24, 0.0, -0.04)
+	(_bones["Shin_L"] as Node3D).rotation = Vector3(0.32, 0.0, 0.0)
+	(_bones["Shin_R"] as Node3D).rotation = Vector3(0.18, 0.0, 0.0)
+
+
+func _apply_block_overlay() -> void:
+	(_bones["Torso"] as Node3D).rotation = Vector3(-0.12, -0.32, 0.0)
+	(_bones["Head"] as Node3D).rotation = Vector3(0.10, 0.28, 0.0)
+	# Escudo alzado claramente delante del pecho/flanco izquierdo
+	(_bones["UpperArm_L"] as Node3D).rotation = Vector3(-0.72, 0.52, -0.18)
+	(_bones["Forearm_L"] as Node3D).rotation = Vector3(-0.95, 0.85, 0.16)
+	# Espada retrasada lista para contraatacar
+	(_bones["UpperArm_R"] as Node3D).rotation = Vector3(0.22, -0.12, 0.48)
+	(_bones["Forearm_R"] as Node3D).rotation = Vector3(-0.68, -0.15, 0.08)
 
 
 func _apply_idle_pose(phase: float) -> void:

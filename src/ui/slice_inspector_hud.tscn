@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://src/ui/debug_overlay.gd" id="1_debug"]
 [ext_resource type="Script" path="res://src/ui/virtual_joystick.gd" id="2_joy"]
@@ -33,10 +33,10 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
 bg_color = Color(0.18, 0.14, 0.10, 0.78)
 border_width_left = 2
 border_width_top = 2
@@ -48,11 +48,43 @@ corner_radius_top_right = 40
 corner_radius_bottom_right = 40
 corner_radius_bottom_left = 40
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_attack"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.42, 0.12, 0.09, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.72, 0.40, 0.98)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shield"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.14, 0.20, 0.28, 0.84)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.82, 0.90, 0.92)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_interact"]
-content_margin_left = 16.0
-content_margin_top = 10.0
-content_margin_right = 16.0
-content_margin_bottom = 10.0
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
 bg_color = Color(0.32, 0.23, 0.10, 0.92)
 border_width_left = 2
 border_width_top = 2
@@ -63,6 +95,39 @@ corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.06, 0.05, 0.05, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58, 0.48, 0.32, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.74, 0.18, 0.15, 0.96)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sta_fill"]
+bg_color = Color(0.28, 0.66, 0.34, 0.96)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_fill"]
+bg_color = Color(0.84, 0.26, 0.12, 0.96)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="SliceInspectorHUD" type="CanvasLayer"]
 script = ExtResource("1_debug")
@@ -101,7 +166,7 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.90, 0.82, 1)
 theme_override_font_sizes/font_size = 13
-text = "CRUCE DE SOMBRAS · Hito 4"
+text = "CRUCE DE SOMBRAS · Hito 5"
 
 [node name="Spacer" type="Control" parent="RootMargin/TopRow"]
 layout_mode = 2
@@ -143,6 +208,113 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
 
+[node name="BossBarPanel" type="PanelContainer" parent="RootMargin/TouchControls"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 86.0
+offset_right = 200.0
+offset_bottom = 142.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="BossMargin" type="MarginContainer" parent="RootMargin/TouchControls/BossBarPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/TouchControls/BossBarPanel/BossMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="BossNameLabel" type="Label" parent="RootMargin/TouchControls/BossBarPanel/BossMargin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.50, 1)
+theme_override_font_sizes/font_size = 14
+text = "Fenrok · Lobo del Averno"
+horizontal_alignment = 1
+
+[node name="BossHPBar" type="ProgressBar" parent="RootMargin/TouchControls/BossBarPanel/BossMargin/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_boss_fill")
+max_value = 140.0
+value = 140.0
+show_percentage = false
+
+[node name="CombatFeedback" type="Label" parent="RootMargin/TouchControls"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 152.0
+offset_right = 180.0
+offset_bottom = 182.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.90, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.03, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Corte certero"
+horizontal_alignment = 1
+
+[node name="PlayerBars" type="PanelContainer" parent="RootMargin/TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -236.0
+offset_right = 236.0
+offset_bottom = -188.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="RootMargin/TouchControls/PlayerBars"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/TouchControls/PlayerBars/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="HPBar" type="ProgressBar" parent="RootMargin/TouchControls/PlayerBars/Margin/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+max_value = 120.0
+value = 120.0
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="RootMargin/TouchControls/PlayerBars/Margin/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sta_fill")
+value = 100.0
+show_percentage = false
+
 [node name="VirtualJoystick" type="Control" parent="RootMargin/TouchControls"]
 layout_mode = 1
 anchors_preset = 2
@@ -163,49 +335,98 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -168.0
-offset_top = -196.0
-offset_right = -24.0
-offset_bottom = -128.0
+offset_left = -356.0
+offset_top = -94.0
+offset_right = -226.0
+offset_bottom = -34.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_interact")
 theme_override_styles/hover = SubResource("StyleBoxFlat_interact")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_interact")
 text = "Hablar"
 
-[node name="ActionButtons" type="HBoxContainer" parent="RootMargin/TouchControls"]
+[node name="AttackButton" type="Button" parent="RootMargin/TouchControls"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -214.0
-offset_top = -110.0
+offset_left = -114.0
+offset_top = -114.0
 offset_right = -18.0
-offset_bottom = -22.0
+offset_bottom = -18.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_constants/separation = 14
+theme_override_colors/font_color = Color(1, 0.94, 0.80, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_attack")
+theme_override_styles/hover = SubResource("StyleBoxFlat_attack")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_attack")
+text = "Atacar"
 
-[node name="SprintButton" type="Button" parent="RootMargin/TouchControls/ActionButtons"]
-custom_minimum_size = Vector2(88, 82)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
+[node name="ShieldButton" type="Button" parent="RootMargin/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -98.0
+offset_right = -130.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
 theme_override_font_sizes/font_size = 13
-theme_override_styles/normal = SubResource("StyleBoxFlat_action")
-text = "Correr"
+theme_override_styles/normal = SubResource("StyleBoxFlat_shield")
+theme_override_styles/hover = SubResource("StyleBoxFlat_shield")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_shield")
+text = "Escudo"
 
-[node name="DodgeButton" type="Button" parent="RootMargin/TouchControls/ActionButtons"]
-custom_minimum_size = Vector2(88, 82)
-layout_mode = 2
+[node name="DodgeButton" type="Button" parent="RootMargin/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -186.0
+offset_right = -120.0
+offset_bottom = -110.0
+grow_horizontal = 0
+grow_vertical = 0
 theme_override_colors/font_color = Color(0.98, 0.90, 0.74, 1)
 theme_override_font_sizes/font_size = 13
 theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+theme_override_styles/hover = SubResource("StyleBoxFlat_action")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_action")
 text = "Esquiva"
+
+[node name="SprintButton" type="Button" parent="RootMargin/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -202.0
+offset_right = -30.0
+offset_bottom = -128.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.95, 0.89, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_action")
+theme_override_styles/hover = SubResource("StyleBoxFlat_action")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_action")
+text = "Correr"
 
 [node name="DialogueBox" parent="RootMargin" instance=ExtResource("3_dlg")]
 layout_mode = 2
