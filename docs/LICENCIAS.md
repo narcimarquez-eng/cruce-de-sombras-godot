@@ -1,9 +1,9 @@
 # Licencias y Atribución de Activos
 
-Este proyecto utiliza exclusivamente activos con licencia trazable y procedentes de los repositorios del autor y fuentes CC0 verificadas.
+Este proyecto utiliza exclusivamente activos con licencia trazable y procedentes de los repositorios del autor y fuentes CC0 / MIT verificadas.
 
 ## 1. Texturas PBR e HDRI — Poly Haven (CC0 1.0 Universal)
-Origen: `Mundos-3.0/assets/texturas/pbr/` y descarga directa oficial desde `https://polyhaven.com/` (licencia **CC0 1.0 Public Domain**).
+Origen: `Mundos-3.0/assets/texturas/pbr/` y descarga directa oficial desde `https://polyhaven.com/` (**CC0 1.0 Public Domain**).
 
 - **HDRI (2K `.hdr`):** `qwantani_dusk_1_puresky_2k.hdr` — Qwantani Dusk 1 (Pure Sky), Poly Haven (CC0).
 - **Sets PBR de terreno (1K Albedo + Normal OpenGL `+Y` + ARM lineal + Displacement/Height):**
@@ -12,8 +12,13 @@ Origen: `Mundos-3.0/assets/texturas/pbr/` y descarga directa oficial desde `http
   - `dry_ground_01` (Poly Haven, CC0)
   - `mossy_cobblestone` (Poly Haven, CC0)
   - `rock_face` (Poly Haven, CC0)
-- **Sets PBR de arquitectura / madera:**
-  - `dark_wood` (Poly Haven, CC0 — `assets/textures/architecture/dark_wood/{diff,nor,arm}.jpg`)
+- **Sets PBR de arquitectura medieval (`assets/textures/architecture/`):**
+  - `plastered_wall` (Poly Haven, CC0)
+  - `medieval_blocks_05` (Poly Haven, CC0)
+  - `dark_wood` (Poly Haven, CC0)
+  - `roof_slates_02` (Poly Haven, CC0)
+  - `clay_roof_tiles_02` (Poly Haven, CC0)
+  - `metal_plate` (Poly Haven, CC0)
 
 ## 2. Suelos propios HD — Repositorio `Mundos-3.0` / `Mundos-2.0`
 Origen: `narcimarquez-eng/Mundos-3.0` (`assets/texturas/terreno_hd/`):
@@ -21,8 +26,9 @@ Origen: `narcimarquez-eng/Mundos-3.0` (`assets/texturas/terreno_hd/`):
 - `camino_grava.jpg` / `camino_grava_n.jpg`
 - `camino_losas.jpg` / `camino_losas_n.jpg`
 
-## 3. Modelos 3D y Vegetación (Hito 2)
+## 3. Modelos 3D y Librerías Procedurales (Hito 2 revisado)
 ### Props CC0 — Poly Haven (`Mundos-3.0/assets/models/cc0/`, CC0 1.0)
+- `street_lamp_01.glb`
 - `rock_moss_set_01.glb`
 - `boulder_01.glb`
 - `wine_barrel_01.glb`
@@ -30,14 +36,24 @@ Origen: `narcimarquez-eng/Mundos-3.0` (`assets/texturas/terreno_hd/`):
 - `painted_wooden_bench.glb`
 - `wooden_lantern_01.glb`
 
-### Arquitectura medieval, piezas y flora — Repositorio `Mundos-2.0` (`narcimarquez-eng/Mundos-2.0`)
-- `assets/models/architecture/`: `casa_entramado.glb`, `casa_rustica.glb`, `casa_dos_plantas.glb`, `muro_patio.glb`, `fuente.glb`
-- `assets/models/props/`: `valla.glb`, `farol.glb`, `lenera.glb`, `tocon.glb`
-- `assets/models/foliage/`: `pino.glb`, `tronco.glb`
+### Casas medievales — Generador de Pueblos (`Mundos-3.0/js/pueblo-casas.js` + `pueblo-piezas.js`)
+Horneadas a glTF 2.0 y vestidas con materiales PBR 1K de Poly Haven en Godot:
+- `assets/models/architecture/casa_pueblo_a.glb`
+- `assets/models/architecture/casa_pueblo_b.glb`
+- `assets/models/architecture/casa_pueblo_c.glb`
+- Piezas de `Mundos-2.0`: `muro_patio.glb`, `fuente.glb`, `valla.glb`, `lenera.glb`, `tocon.glb`, `tronco.glb`.
 
-### Texturas PBR de corteza y follaje — Repositorio `Mundos-3.0` (`assets/arboles/`, `assets/texturas/setos/`)
-- `assets/textures/foliage/bark/`: `oak_color_1k.jpg`, `oak_normal_1k.jpg`, `oak_roughness_1k.jpg`, `oak_ao_1k.jpg`
-- `assets/textures/foliage/leaves/`: `oak_color.png` (convertido a RGBA desde paleta), `bush_s01.png`
+### Árboles reales — `@dgreenheck/ez-tree` (MIT, Daniel Greenheck) vía `Mundos-3.0/js/arboles-ez.js`
+- `assets/models/foliage/ez_oak_0.glb`, `ez_oak_1.glb` (`roble_real`)
+- `assets/models/foliage/ez_pine_0.glb` (`pino_acantilado`)
+- `assets/models/foliage/ez_maple_0.glb` (`arce_rojo`)
+- Texturas PBR de corteza y hojas (`Mundos-3.0/assets/arboles/`): `oak_*_1k.jpg`, `pine_*_1k.jpg`, `oak_color.png`, `pine_color.png`, `ash_color.png` (convertidas a RGBA).
+
+### Hierba, helechos y flora silvestre — `WeedsJS` (MIT, maxliebscher) vía `Mundos-3.0/js/vendor/weedsjs/geometry.js`
+- `assets/models/foliage/weed_grass_meadow.glb` (`meadow`, matas densas)
+- `assets/models/foliage/weed_grass_hay.glb` (`hay`)
+- `assets/models/foliage/weed_fern_wood_a.glb`, `weed_fern_wood_b.glb` (`woodFern`)
+- `assets/models/foliage/weed_shrub_yarrow.glb` (`yarrow`)
 
 ## 4. Personajes modulares (Hitos 3–5)
 Origen previsto: `narcimarquez-eng/Armaduras-glb` (`piezas/`, `public/assets/aistudio/cabezas/`, `peinados/`), conservando `public/assets/aistudio/cabezas/LICENCIA.txt` al importar las piezas en Hito 3.
