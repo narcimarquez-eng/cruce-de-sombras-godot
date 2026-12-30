@@ -129,11 +129,14 @@ func _add_sign_plank(label_text: String, dir_sign: float, height_y: float, yaw: 
 	for side in [-1.0, 1.0]:
 		var lbl := Label3D.new()
 		lbl.text = label_text
-		lbl.font_size = 36
-		lbl.pixel_size = 0.0032
-		lbl.modulate = Color(0.92, 0.85, 0.70, 1.0)
-		lbl.outline_modulate = Color(0.08, 0.06, 0.04, 0.92)
-		lbl.outline_size = 8
-		lbl.position = Vector3(dir_sign * 0.62, 0.0, side * 0.032)
+		lbl.font_size = 34
+		lbl.pixel_size = 0.0027
+		lbl.modulate = Color(0.96, 0.90, 0.76, 1.0)
+		lbl.outline_modulate = Color(0.05, 0.04, 0.03, 0.95)
+		lbl.outline_size = 3
+		lbl.alpha_cut = Label3D.ALPHA_CUT_DISABLED
+		lbl.shaded = false
+		lbl.double_sided = false
+		lbl.position = Vector3(dir_sign * 0.70, 0.01, side * 0.044)
 		lbl.rotation.y = 0.0 if side > 0.0 else PI
 		pivot.add_child(lbl)

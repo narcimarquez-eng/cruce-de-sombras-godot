@@ -64,10 +64,63 @@ func _place_village_architecture() -> void:
 	_add_simple_box_collision(fountain, Vector3(3.4, 3.0, 3.4), Vector3(0.0, 1.5, 0.0))
 	building_footprints.append(Rect2(Vector2(-27.0, 1.5) - Vector2(2.3, 2.3), Vector2(4.6, 4.6)))
 
-	# Muro de patio flanqueando el acceso a la aldea
-	var wall_node := _instantiate_anchored("MuroAccesoAldea", MURO_PATIO, Vector2(-17.8, -10.8), deg_to_rad(-16.0), 0.85, 0.45, Vector2(7.0, 2.0))
-	village_root.add_child(wall_node)
-	_add_simple_box_collision(wall_node, Vector3(9.0, 2.0, 0.8), Vector3(0.0, 1.0, 0.0))
+	# Muro bajo medieval de acceso a la aldea con sillería PBR triplanar (cohesivo con las casas)
+	_build_medieval_low_wall(village_root, "MuroAccesoAldea", Vector2(-19.2, -9.2), deg_to_rad(-16.0), 7.6, MaterialLibrary.get_wall_stone_material(), house_mats["cTeja0"])
+
+
+func _build_medieval_low_wall(
+	parent: Node3D,
+	node_name: String,
+	center_xz: Vector2,
+	yaw_rad: float,
+	length_m: float,
+	stone_mat: Material,
+	cap_mat: Material
+) -> void:
+	var wall := Node3D.new()
+	wall.name = node_name
+	var base_y := _terrain.get_height_at(center_xz.x, center_xz.y)
+	wall.position = Vector3(center_xz.x, base_y, center_xz.y)
+	wall.rotation.y = yaw_rad
+	parent.add_child(wall)
+
+	# Cuerpo principal hundido 0.65m para que nunca flote en cuesta
+	var body_mesh := BoxMesh.new()
+	body_mesh.size = Vector3(length_m, 1.85, 0.58)
+	var body_mi := MeshInstance3D.new()
+	body_mi.mesh = body_mesh
+	body_mi.material_override = stone_mat
+	body_mi.position = Vector3(0.0, 0.28, 0.0)
+	wall.add_child(body_mi)
+
+	# Albardilla superior de pizarra oscura
+	var cap_mesh := BoxMesh.new()
+	cap_mesh.size = Vector3(length_m + 0.14, 0.14, 0.72)
+	var cap_mi := MeshInstance3D.new()
+	cap_mi.mesh = cap_mesh
+	cap_mi.material_override = cap_mat
+	cap_mi.position = Vector3(0.0, 1.24, 0.0)
+	wall.add_child(cap_mi)
+
+	# Dos machones de esquina
+	for side in [-1.0, 1.0]:
+		var p_mesh := BoxMesh.new()
+		p_mesh.size = Vector3(0.84, 2.25, 0.84)
+		var p_mi := MeshInstance3D.new()
+		p_mi.mesh = p_mesh
+		p_mi.material_override = stone_mat
+		p_mi.position = Vector3(side * (length_m * 0.5), 0.45, 0.0)
+		wall.add_child(p_mi)
+
+		var pc_mesh := BoxMesh.new()
+		pc_mesh.size = Vector3(0.98, 0.16, 0.98)
+		var pc_mi := MeshInstance3D.new()
+		pc_mi.mesh = pc_mesh
+		pc_mi.material_override = cap_mat
+		pc_mi.position = Vector3(side * (length_m * 0.5), 1.62, 0.0)
+		wall.add_child(pc_mi)
+
+	_add_simple_box_collision(wall, Vector3(length_m + 0.8, 1.8, 0.8), Vector3(0.0, 0.6, 0.0))
 
 
 func _place_pueblo_house(
@@ -236,20 +289,27 @@ func _place_forest_and_perimeter() -> void:
 	pine_count = pine_t.size()
 	maple_count = maple_t.size()
 
-	_spawn_ez_tree_archetype("Oak0", EZ_OAK_0, MaterialLibrary.get_oak_bark_material(), MaterialLibrary.get_oak_leaves_material(), oak0_t)
-	_spawn_ez_tree_archetype("Oak1", EZ_OAK_1, MaterialLibrary.get_oak_bark_material(), MaterialLibrary.get_oak_leaves_material(), oak1_t)
-	_spawn_ez_tree_archetype("Pine0", EZ_PINE_0, MaterialLibrary.get_pine_bark_material(), MaterialLibrary.get_pine_leaves_material(), pine_t)
-	_spawn_ez_tree_archetype("Maple0", EZ_MAPLE_0, MaterialLibrary.get_oak_bark_material(), MaterialLibrary.get_maple_leaves_material(), maple_t)
+	_spawn_ez_tree_archetype("Oak0", EZ_OAK_0, MaterialLibrary.get_oak_bark_material(), MaterialLibrary.get_oak_leaves_material(), oak0_t, true)
+	_spawn_ez_tree_archetype("Oak1", EZ_OAK_1, MaterialLibrary.get_oak_bark_material(), MaterialLibrary.get_oak_leaves_material(), oak1_t, false)
+	_spawn_ez_tree_archetype("Pine0", EZ_PINE_0, MaterialLibrary.get_pine_bark_material(), MaterialLibrary.get_pine_leaves_material(), pine_t, false)
+	_spawn_ez_tree_archetype("Maple0", EZ_MAPLE_0, MaterialLibrary.get_oak_bark_material(), MaterialLibrary.get_maple_leaves_material(), maple_t, true)
 
-	# Tronco caído narrativo en el borde del camino este
-	var log_pos := Vector2(22.0, 5.5)
+	# Tronco caído narrativo tumbado horizontalmente en el borde del camino este
+	var log_pos := Vector2(21.5, 6.2)
+	var log_pivot := Node3D.new()
+	log_pivot.name = "FallenForestLog"
+	log_pivot.position = Vector3(log_pos.x, _terrain.get_height_at(log_pos.x, log_pos.y) + 0.14, log_pos.y)
+	log_pivot.rotation.y = deg_to_rad(28.0)
+	add_child(log_pivot)
+
 	var log_inst := TRONCO_CAIDO.instantiate() as Node3D
-	log_inst.name = "FallenForestLog"
-	log_inst.position = Vector3(log_pos.x, _terrain.get_height_at(log_pos.x, log_pos.y) - 0.16, log_pos.y)
-	log_inst.rotation = Vector3(0.04, deg_to_rad(32.0), 0.08)
+	log_inst.name = "LogMesh"
+	# tronco.glb mide 2.5m hacia +Y; al rotar Z=90° queda tumbado hacia -X, lo centramos en X=+1.25
+	log_inst.rotation = Vector3(0.0, 0.0, PI * 0.5)
+	log_inst.position = Vector3(1.25, 0.0, 0.0)
 	log_inst.scale = Vector3.ONE * 1.15
-	add_child(log_inst)
-	_add_simple_box_collision(log_inst, Vector3(3.4, 0.75, 0.85), Vector3(0.0, 0.38, 0.0))
+	log_pivot.add_child(log_inst)
+	_add_simple_box_collision(log_pivot, Vector3(2.9, 0.52, 0.56), Vector3(0.0, 0.18, 0.0))
 
 
 func _tree_transform(rng: RandomNumberGenerator, x: float, y: float, z: float, sc: float) -> Transform3D:
@@ -266,7 +326,8 @@ func _spawn_ez_tree_archetype(
 	scene: PackedScene,
 	bark_mat: Material,
 	leaves_mat: Material,
-	transforms: Array[Transform3D]
+	transforms: Array[Transform3D],
+	leaves_cast_shadow: bool
 ) -> void:
 	if transforms.is_empty():
 		return
@@ -274,7 +335,8 @@ func _spawn_ez_tree_archetype(
 	if meshes["trunk"] != null:
 		_spawn_multimesh(prefix + "Trunks", meshes["trunk"], bark_mat, transforms, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
 	if meshes["leaves"] != null:
-		_spawn_multimesh(prefix + "Leaves", meshes["leaves"], leaves_mat, transforms, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+		var s_mode := GeometryInstance3D.SHADOW_CASTING_SETTING_ON if leaves_cast_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_spawn_multimesh(prefix + "Leaves", meshes["leaves"], leaves_mat, transforms, s_mode)
 
 
 func _extract_trunk_and_leaves(scene: PackedScene) -> Dictionary:

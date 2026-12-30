@@ -150,13 +150,7 @@ func get_house_material_map() -> Dictionary:
 		Vector3(1.0, 1.0, 1.0), Color(0.35, 0.36, 0.38), false
 	)
 
-	var c_cristal := StandardMaterial3D.new()
-	c_cristal.albedo_color = Color(0.20, 0.16, 0.12, 1.0)
-	c_cristal.roughness = 0.22
-	c_cristal.metallic = 0.15
-	c_cristal.emission_enabled = true
-	c_cristal.emission = Color(1.0, 0.58, 0.22, 1.0)
-	c_cristal.emission_energy_multiplier = 0.95
+	var c_cristal := _build_leaded_window_material()
 
 	var color_mat := StandardMaterial3D.new()
 	color_mat.vertex_color_use_as_albedo = true
@@ -289,7 +283,32 @@ func get_pebble_material() -> StandardMaterial3D:
 
 func get_dark_wood_material() -> StandardMaterial3D:
 	return get_pbr_standard_material(
-		"dark_wood", ARCH_BASE + "dark_wood/diff.jpg",
+		"dark_wood_oak", ARCH_BASE + "dark_wood/diff.jpg",
 		ARCH_BASE + "dark_wood/nor.jpg", ARCH_BASE + "dark_wood/arm.jpg",
-		Vector3(1.0, 2.0, 1.0), Color(0.90, 0.84, 0.76), false
+		Vector3(1.0, 1.5, 1.0), Color(0.56, 0.56, 0.52), false
 	)
+
+
+func get_wall_stone_material() -> StandardMaterial3D:
+	const KEY := "wall_stone_triplanar"
+	if _pbr_cache.has(KEY):
+		return _pbr_cache[KEY]
+	var mat := get_pbr_standard_material(
+		KEY, ARCH_BASE + "medieval_blocks_05/diff.jpg",
+		ARCH_BASE + "medieval_blocks_05/nor.jpg", ARCH_BASE + "medieval_blocks_05/arm.jpg",
+		Vector3(0.45, 0.45, 0.45), Color(0.76, 0.74, 0.70), false
+	)
+	mat.uv1_triplanar = true
+	mat.uv1_world_triplanar = false
+	return mat
+
+
+func _build_leaded_window_material() -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.16, 0.14, 0.13, 1.0)
+	mat.roughness = 0.22
+	mat.metallic = 0.35
+	mat.emission_enabled = true
+	mat.emission = Color(0.95, 0.56, 0.22, 1.0)
+	mat.emission_energy_multiplier = 0.42
+	return mat

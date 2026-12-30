@@ -64,24 +64,33 @@ func _place_fences() -> void:
 	fence_root.name = "Fences"
 	add_child(fence_root)
 
-	# valla.glb tiene longitud ~8.74m a lo largo de Z
+	var dark_wood := MaterialLibrary.get_dark_wood_material()
+
+	# valla.glb tiene longitud ~8.74m a lo largo de Z; colocadas fuera de calzadas, plaza y rocas
 	var fence_specs := [
-		{"pos": Vector2(-10.5, 4.8), "yaw": deg_to_rad(82.0)},
-		{"pos": Vector2(-18.5, 8.6), "yaw": deg_to_rad(106.0)},
-		{"pos": Vector2(-15.5, -5.8), "yaw": deg_to_rad(94.0)},
-		{"pos": Vector2(-36.0, -5.8), "yaw": deg_to_rad(14.0)},
-		{"pos": Vector2(-36.5, 11.2), "yaw": deg_to_rad(-18.0)},
-		{"pos": Vector2(12.2, -5.5), "yaw": deg_to_rad(78.0)},
+		{"pos": Vector2(-12.2, -5.6), "yaw": deg_to_rad(94.0)},
+		{"pos": Vector2(-13.2, 4.6), "yaw": deg_to_rad(84.0)},
+		{"pos": Vector2(13.2, -5.6), "yaw": deg_to_rad(82.0)},
+		{"pos": Vector2(-39.5, -7.8), "yaw": deg_to_rad(104.0)},
+		{"pos": Vector2(-19.5, 13.0), "yaw": deg_to_rad(132.0)},
 	]
 	for i in range(fence_specs.size()):
 		var spec: Dictionary = fence_specs[i]
 		var p: Vector2 = spec["pos"]
 		var inst := FENCE_SCENE.instantiate() as Node3D
 		inst.name = "Fence_%d" % i
-		inst.position = Vector3(p.x, _terrain.get_height_at(p.x, p.y) - 0.12, p.y)
+		inst.position = Vector3(p.x, _terrain.get_height_at(p.x, p.y) - 0.14, p.y)
 		inst.rotation.y = float(spec["yaw"])
+		_apply_material_recursive(inst, dark_wood)
 		fence_root.add_child(inst)
 		_add_box_collider(inst, Vector3(0.32, 1.15, 8.4), Vector3(0.0, 0.55, 0.0))
+
+
+func _apply_material_recursive(node: Node, mat: Material) -> void:
+	if node is MeshInstance3D:
+		(node as MeshInstance3D).material_override = mat
+	for c in node.get_children():
+		_apply_material_recursive(c, mat)
 
 
 func _place_village_props() -> void:
@@ -129,7 +138,7 @@ func _place_rocks_and_stumps() -> void:
 	var rock_coords: Array[Vector2] = [
 		Vector2(6.5, -5.2),
 		Vector2(7.8, 6.4),
-		Vector2(-7.2, 5.8),
+		Vector2(-6.6, 8.2),
 		Vector2(15.2, -8.5),
 		Vector2(19.5, 11.2),
 	]
@@ -161,7 +170,7 @@ func _place_rocks_and_stumps() -> void:
 		_spawn_rock(rocks_root, "Rock_%d" % placed, BOULDER_SCENE if use_boulder else ROCK_MOSS_SCENE, Vector2(x, z), rng.randf_range(0.0, TAU), sc)
 		placed += 1
 
-	# 4 tocones en el borde del bosque
+	# 4 tocones en el borde del bosque (bien asentados con sink=0.22)
 	var stumps: Array[Vector2] = [
 		Vector2(14.5, 6.8),
 		Vector2(18.0, -4.6),
@@ -170,7 +179,7 @@ func _place_rocks_and_stumps() -> void:
 	]
 	for i in range(stumps.size()):
 		var s := stumps[i]
-		_spawn_prop(rocks_root, "Stump_%d" % i, STUMP_SCENE, s, rng.randf_range(0.0, TAU), rng.randf_range(0.95, 1.25), 0.10, Vector3(1.1, 0.9, 0.9))
+		_spawn_prop(rocks_root, "Stump_%d" % i, STUMP_SCENE, s, rng.randf_range(0.0, TAU), rng.randf_range(0.95, 1.25), 0.22, Vector3(1.1, 0.9, 0.9))
 
 
 func _spawn_rock(parent: Node3D, node_name: String, scene: PackedScene, pos_xz: Vector2, yaw: float, sc: float) -> void:
